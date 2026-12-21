@@ -1,4 +1,5 @@
 const assert=require('node:assert/strict'), sim=require('./simulation.js'), {terrain}=require('./terrain03.js'),d=require('./parkcity.json');
+assert.equal(sim.LAUNCH_SPEED,10);assert.equal(sim.fresh().speed,10);assert.equal(sim.fresh().vz,10);
 let flat=(x,z)=>500-z*.28;
 const run=(kind,keys,n=600,start)=>{let s=start||sim.fresh();for(let i=0;i<n;i++)sim.step(s,keys,flat,{kind,wind:0},1/120);return s};
 let g=run('groomed',{}),p=run('powder',{}),i=run('ice',{}),t=run('groomed',{tuck:true});assert(g.speed>p.speed);assert(i.speed>g.speed);assert(t.speed>g.speed);

@@ -1,4 +1,4 @@
-/* Alpine Rush v0.3 — deterministic ski dynamics (SI units). */
+/* Alpine Rush v0.4 — deterministic ski dynamics (SI units). */
 (function(root){
 'use strict';
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
@@ -10,7 +10,8 @@ const profiles={
   ice:{grip:.66,glide:.008,plow:0,edgeResponse:4.2,spray:.25},
   wet:{grip:1.02,glide:.037,plow:.012,edgeResponse:5.7,spray:.9}
 };
-const fresh=(x=0,z=0)=>({x,z,vx:0,vz:5.5,yaw:0,edge:0,tuck:0,brake:0,slip:0,load:0,air:0,verticalV:0,airOffset:0,speed:5.5,slope:0,turnRadius:Infinity,stalled:0,grip:0});
+const LAUNCH_SPEED=10; // 22.4 mph; a rolling race start
+const fresh=(x=0,z=0)=>({x,z,vx:0,vz:LAUNCH_SPEED,yaw:0,edge:0,tuck:0,brake:0,slip:0,load:0,air:0,verticalV:0,airOffset:0,speed:LAUNCH_SPEED,slope:0,turnRadius:Infinity,stalled:0,grip:0});
 function step(s,keys,terrain,weather,dt){
   const p=profiles[weather.kind]||profiles.groomed;
   const steer=Number(!!keys.right)-Number(!!keys.left), braking=!!keys.brake;
@@ -57,5 +58,5 @@ function step(s,keys,terrain,weather,dt){
   return s;
 }
 function rebound(s,cx,side,crash,width=28){s.x=cx+side*(width-.55);s.vx=-side*Math.max(1.6,Math.abs(s.vx)*.28);s.vz*=crash?.45:.85;s.yaw=-side*.20;s.edge=0;}
-const api={fresh,step,rebound,profiles};if(typeof module!=='undefined')module.exports=api;else root.SkiSim=api;
+const api={fresh,step,rebound,profiles,LAUNCH_SPEED};if(typeof module!=='undefined')module.exports=api;else root.SkiSim=api;
 })(typeof window!=='undefined'?window:globalThis);

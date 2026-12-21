@@ -1,4 +1,4 @@
-# Alpine Rush — Park City | v0.3 Summit Series
+# Alpine Rush — Park City | v0.4 Summit Series
 
 Original 3D browser skiing game. Style D semi-realistic sports graphics, selectable racers and simulation handling. Not affiliated with Park City Mountain and not a navigation or ski-training aid.
 
@@ -6,7 +6,7 @@ Original 3D browser skiing game. Style D semi-realistic sports graphics, selecta
 
 1. Extract this ZIP. Upload ALL extracted files to the same publishing directory in your existing repository, replacing files with matching names. Do not upload the ZIP itself or an extra enclosing folder.
 2. Continue using your existing GitHub Pages settings (main branch / root or your current publishing folder). No additional GitHub Actions workflow, build process, backend or API key is needed.
-3. After Pages completes deployment, open https://coyote612.github.io/AplineRush/?v=0.3 to bypass old HTML browser cache. Check that the HUD shows ALPINE RUSH / V0.3 and the starting-position selector is present.
+3. After Pages completes deployment, open https://coyote612.github.io/AplineRush/?v=0.4 to bypass old HTML browser cache. Check that the HUD shows ALPINE RUSH / V0.4 and the starting-position selector is present.
 4. For local testing, serve this directory with `python3 -m http.server 8000` and visit http://localhost:8000. Do not open index.html directly via file:// (JSON and WASM need HTTP).
 
 Babylon.js 9.40.0 and Havok 1.3.14 are included; Internet access is needed for updated weather only. The bundled terrain and game run on static hosting.
@@ -25,13 +25,20 @@ Babylon.js 9.40.0 and Havok 1.3.14 are included; Internet access is needed for u
 
 Select the departure and trail from the grouped selector before racing. The overview includes 247 named downhill trail ways (individual segments may share names; includes neighboring mapped pistes), and highlights the selected route. The upper Bonanza departures are easier high-mountain alternatives, not the highest summit. The courses follow smoothed geographic centerlines of selected mapped trail segments, not every possible resort trail or complete official trail extents. Race gates, course width, terrain dressing and vegetation are original simulated approximations. The skier is confined to a guided race corridor, not free-roaming. Difficulty labels are mapped classifications, not current operational or safety guidance. Elevations/distances are estimates from the included geospatial data.
 
+## New in v0.4
+- Pause → Resume race or Restart race. Restart clears progress, elapsed time, gates, penalties and crash state; it preserves the selected racer, trail, camera and locked race weather. Personal bests are recorded separately from v0.3 due to the faster launch.
+- The course selection screen has a shaded-relief map derived from the existing USGS data, with course-detail and resort-overview views, north arrow, scale, and selected descent start/finish markers. Course detail is the default view.
+- Gate notifications are projected below the skier in third-person cameras; first-person messages use the lower screen area. Positive and negative notifications have distinct colors.
+- Original Web Audio ski-edge scrape changes with turn intensity, slip, velocity and snow surface. Going off-course produces a combined impact thud and snow burst. Audio begins after interaction and continuous turn audio stops when paused.
+- Rolling start speed rises from 5.5 m/s (12 mph) to 10 m/s (22 mph), an approximately 82% increase. All other v0.3 snow profiles and the maximum speed are maintained.
+
 ## Controls and physics
 
 - Left / Right or A / D: edge the skis and carve. Release to center ski edging gradually.
 - Up or W: tuck to reduce aerodynamic drag; pole push at low speed.
 - Down or S: brake. C switches camera (chase, first-person, wide); Escape pauses. Touch controls support simultaneous inputs.
 - Choose racer 27 (red/charcoal) or 38 (blue/white). Both use the same underlying simulation.
-- Race gate count varies by route length. A missed gate adds 3 seconds; a hard boundary impact adds 5 seconds.
+- Race gate count varies by route length. A missed gate adds 3 seconds; an off-course boundary exit adds 5 seconds, with a short recovery cooldown.
 - HUD displays speed, time, gates, slope-dependent edge/grip/slip, route progress and current weather. Personal bests are separated by route and snow type.
 
 The numerical simulation runs at a fixed 120 Hz with downhill gravity, lateral grip, sidecut, edge loading, skidding, wind, snow drag and braking. The v0.3 groomed profile has more glide (nominal friction .026 → .012), higher grip (.95 → 1.38), faster edge response (4.2 → 7.2), and reduced nominal sidecut radius (22 → 16 m). Aerodynamic drag is reduced. Top game speed is capped at 55 m/s (123 mph); this is a gameplay parameter, not a claim about realistic or safe ski speeds. Four manual weather presets and live model conditions affect handling. Havok provides static ground and dynamic impact particle collisions; skier dynamics remain a purpose-built numerical model, not full biomechanical physics.
@@ -46,6 +53,6 @@ Weather: Open-Meteo https://open-meteo.com/en/docs, CC BY 4.0 https://creativeco
 
 ## Verification
 
-Run `node simulation.test.js` for deterministic physics and completion tests across seven routes and four surfaces (28 combinations). The route-selector and race completion were additionally tested in desktop Chromium, with Havok enabled and a deliberately failed weather request to verify the fallback. Live weather availability, physical iPhone Safari and performance on all GPUs are not verified by that test. If Havok is unsupported, the custom skier dynamics remain available.
+Run `node simulation.test.js` for deterministic physics and completion tests across seven routes and four surfaces (28 combinations). Desktop Chromium with Havok enabled verified both map views, the 10 m/s launch, pause/resume, restarting with progress and penalties reset, racer and weather selection preserved, hard-carve and off-course impact sound triggers, silence while paused, and the below-skier gate notification. Weather requests were deliberately blocked for fallback testing. Sound event generation was checked programmatically, not auditioned through physical speakers. Live weather availability, physical iPhone Safari and performance on all GPUs are not verified by that test. If Havok is unsupported, the custom skier dynamics remain available.
 
 Babylon.js Apache 2.0 and Havok MIT licenses are included.
