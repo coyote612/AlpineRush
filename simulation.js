@@ -1,4 +1,4 @@
-/* Alpine Rush v0.4 — deterministic ski dynamics (SI units). */
+/* Alpine Rush v0.6 — deterministic ski dynamics (SI units). */
 (function(root){
 'use strict';
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
@@ -58,5 +58,12 @@ function step(s,keys,terrain,weather,dt){
   return s;
 }
 function rebound(s,cx,side,crash,width=28){s.x=cx+side*(width-.55);s.vx=-side*Math.max(1.6,Math.abs(s.vx)*.28);s.vz*=crash?.45:.85;s.yaw=-side*.20;s.edge=0;}
-const api={fresh,step,rebound,profiles,LAUNCH_SPEED};if(typeof module!=='undefined')module.exports=api;else root.SkiSim=api;
+const BOOST_SPEED=4.5,MAX_SPEED=55;
+function boost(s){
+  const old=Math.hypot(s.vx,s.vz),next=Math.min(MAX_SPEED,old+BOOST_SPEED);
+  if(next<=old)return 0;
+  if(old>.05){s.vx*=next/old;s.vz*=next/old}else{s.vx=0;s.vz=next}
+  s.speed=next;return next-old;
+}
+const api={fresh,step,rebound,boost,profiles,LAUNCH_SPEED,BOOST_SPEED,MAX_SPEED};if(typeof module!=='undefined')module.exports=api;else root.SkiSim=api;
 })(typeof window!=='undefined'?window:globalThis);

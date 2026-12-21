@@ -1,5 +1,8 @@
 const assert=require('node:assert/strict'), sim=require('./simulation.js'), {terrain}=require('./terrain03.js'),d=require('./parkcity.json');
 assert.equal(sim.LAUNCH_SPEED,10);assert.equal(sim.fresh().speed,10);assert.equal(sim.fresh().vz,10);
+let boostState=sim.fresh();assert.equal(sim.boost(boostState),4.5);assert.equal(boostState.speed,14.5);assert.equal(boostState.vx,0);
+boostState.vx=12;boostState.vz=16;assert.equal(sim.boost(boostState),4.5);assert(Math.abs(boostState.vx/boostState.vz-.75)<1e-9);
+boostState.vx=0;boostState.vz=54;assert.equal(sim.boost(boostState),1);assert.equal(boostState.speed,55);assert.equal(sim.boost(boostState),0);
 let flat=(x,z)=>500-z*.28;
 const run=(kind,keys,n=600,start)=>{let s=start||sim.fresh();for(let i=0;i<n;i++)sim.step(s,keys,flat,{kind,wind:0},1/120);return s};
 let g=run('groomed',{}),p=run('powder',{}),i=run('ice',{}),t=run('groomed',{tuck:true});assert(g.speed>p.speed);assert(i.speed>g.speed);assert(t.speed>g.speed);
