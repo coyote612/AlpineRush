@@ -1,7 +1,7 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Alpine Rush 0.4 | Park City</title><style>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#10283d"><title>Alpine Rush 0.5 | Park City</title><style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#a9c9df;font-family:system-ui,-apple-system,sans-serif;color:#fff;touch-action:none}#view{width:100%;height:100%;display:block;outline:0}#hud{position:absolute;inset:0;pointer-events:none;padding:max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));display:flex;flex-direction:column;justify-content:space-between}.top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.panel{background:#081b32d9;border:1px solid #b6d4e250;border-radius:15px;padding:12px 16px;box-shadow:0 6px 24px #10254528}.brand{font-size:11px;letter-spacing:2.7px;font-weight:800;color:#b8d5ee}.value{font-weight:800;font-size:30px;line-height:1.1;font-variant-numeric:tabular-nums}.small{font-size:11px;color:#bbd2e4}.stats{display:flex;gap:20px}.wx{text-align:right;max-width:220px}.wx strong{display:block;font-size:15px}.actions{pointer-events:auto;display:flex;gap:6px;justify-content:flex-end;margin-top:7px}button,select{font-family:inherit;color:white;background:#163b5a;border:1px solid #acccdf66;border-radius:9px;padding:10px 13px;font-weight:750;font-size:13px;cursor:pointer;touch-action:none}button:hover{background:#285c80}button:active{background:#3d769a}#mid{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(420px,calc(100% - 32px));text-align:center;padding:25px;pointer-events:auto;z-index:2}.hidden{display:none!important}h1{font-size:clamp(32px,7vw,46px);letter-spacing:-2px;line-height:1;margin:10px 0}p{font-size:14px;line-height:1.48;color:#d5e5ef}#start{background:#f04c44;border:none;width:100%;font-size:16px;padding:14px;margin-top:10px}.options{display:flex;gap:8px;justify-content:center;align-items:center}.options select{max-width:50%}#notice{text-align:center;align-self:center;color:#10273d;font-size:18px;font-weight:850;background:#f6fcffcc;border-radius:12px;padding:8px 15px;opacity:0}.bottom{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}.controls{pointer-events:auto;display:flex;gap:8px}.controls button{width:58px;height:58px;font-size:23px;background:#102942b8}.controls button.label{width:66px;font-size:12px}.progress{height:5px;background:#d3e1ed44;border-radius:9px;overflow:hidden;margin-top:9px}#bar{width:0%;height:100%;background:#7bd9ff}#credits{position:absolute;bottom:2px;left:50%;transform:translateX(-50%);font-size:9px;color:#15304c;background:#d9edffcc;border-radius:3px;padding:2px 5px;white-space:nowrap;pointer-events:none}.course{width:190px}@media(min-width:651px){.course{position:fixed;top:14px;left:50%;transform:translateX(-50%);width:180px}}.keys{display:block}.loading{position:absolute;inset:0;display:grid;place-items:center;background:#102b44;z-index:5}.loading span{font-weight:800;letter-spacing:1px}.error{color:#ffd1c7} @media(max-width:650px){.stats{gap:10px}.panel{padding:9px 10px}.value{font-size:24px}.small{font-size:10px}.wx{max-width:155px}.wx strong{font-size:12px}.course{width:118px}.controls button{width:48px;height:54px}.controls button.label{width:52px}.keys{display:none}.brand{font-size:9px;letter-spacing:1.4px}.bottom{padding-bottom:10px}#mid{padding:20px}#credits{font-size:8px}}
 .telemetry{font-size:10px;color:#c5dae9;display:flex;gap:11px;margin-top:8px;white-space:nowrap}.grip{margin-top:4px;background:#536e83;border-radius:8px;height:3px;overflow:hidden}.grip div{background:#85d2f2;height:100%;width:100%}button:focus-visible,select:focus-visible{outline:2px solid #91e4ff;outline-offset:2px}#mid{max-height:calc(100dvh - 30px);overflow:auto}.options select{min-width:0;width:50%}#notice{z-index:1;pointer-events:none}.options{flex-wrap:nowrap}.panel{background:#0d253ce8}.controls button{border-radius:12px}.top .panel{border-top:2px solid #a8d2e9}.controls button.pressed{background:#3d769a;color:#fff}.bottom{position:relative} @media(max-width:400px){#hud{padding-left:8px;padding-right:8px}.stats{gap:7px}.value{font-size:21px}.wx{max-width:137px}.telemetry{font-size:9px;gap:6px}.controls{gap:4px}.controls button{width:39px}.controls button.label{width:43px}.course{width:106px}.actions button{padding:8px 9px}.controls button.label{font-size:10px;padding:0}} #mid{width:min(520px,calc(100% - 24px));padding:16px 20px;touch-action:pan-y}#mid h1{font-size:35px;margin:4px 0}#mid p{margin:7px 0}.route-label{display:block;text-align:left;margin:10px 0 5px}#route{width:100%;margin:0 0 6px}#routeMap{width:100%;height:150px;display:block;border-radius:10px;margin-top:8px}.route-info{line-height:1.45;text-align:left}.mapkey{font-size:10px;text-align:left;margin:3px 0 9px}#credits{max-width:100%;white-space:normal;text-align:center;pointer-events:auto}#credits a{color:inherit;text-decoration:underline}.course .brand{letter-spacing:.6px}.panel #start{margin-top:8px}@media(max-height:700px){#routeMap{height:105px}#mid{padding:12px 16px}#mid .keys{display:none}}@media(max-width:400px){#routeMap{height:128px}.course .brand{font-size:9px}} 
-/* v0.4 course selection and race overlays */
+/* v0.5 course selection and race overlays */
 #mid{width:min(960px,calc(100% - 30px));max-height:calc(100dvh - 30px);padding:20px 22px;background:#10283d;overflow:auto;overscroll-behavior:contain;text-align:left}
 #mid h1{font-size:37px;letter-spacing:-1.5px}
 #mid .intro{text-align:center;margin-bottom:14px}
@@ -29,12 +29,94 @@
 #notice[data-kind=bad]{color:#ffe1d9;border-color:#f49a86}
 @media(max-width:700px){#mid{width:calc(100% - 24px);padding:15px 16px}#selection{display:flex;flex-direction:column;gap:10px}#selection>*{width:100%}#routeMap{height:clamp(190px,32vh,285px)}.options{grid-template-columns:1fr 1fr;gap:8px}#mid .intro{margin-bottom:4px}#mid h1{font-size:30px}#mid .intro p{font-size:12px}#routeInfo{padding:2px 0 4px;font-size:11px}#mid .keys{display:none}#mid #start{margin-top:9px}#notice{font-size:12px}}
 @media(max-height:600px) and (min-width:701px){#routeMap{height:215px}#mid{padding:12px 16px}#mid .intro{margin-bottom:4px}#mid h1{font-size:28px}#mid .keys{display:none}}
-</style></head><body>
-<canvas id="view" tabindex="0"></canvas><div id="hud"><div class="top"><div class="panel"><div class="brand">ALPINE RUSH / V0.4</div><div class="stats"><div><div id="speed" class="value">0</div><div class="small">MPH</div></div><div><div id="time" class="value">0.0</div><div class="small">SECONDS</div></div><div><div id="gates" class="value">0/18</div><div class="small">GATES</div></div></div><div class="telemetry"><span id="edgeLabel">Edge 0°</span><span id="gripLabel">Grip 100%</span><span id="slipLabel">Slip 0</span></div><div class="grip"><div id="gripBar"></div></div></div><div><div class="panel wx"><div class="brand" id="weatherlabel">WEATHER</div><strong id="condition">Loading weather…</strong><div class="small" id="weatherdetail">Estimating slope conditions</div><div class="small" id="physics">Physics loading</div></div><div class="actions"><button id="camera">Camera</button><button id="pause">Pause</button></div></div></div>
-<div id="notice" role="status" aria-live="polite"></div><div class="bottom"><div class="controls"><button data-key="left" aria-label="Steer left">‹</button><button data-key="right" aria-label="Steer right">›</button></div><div class="panel course"><div class="brand" id="courseName">SUMMIT DESCENT</div><div class="small" id="dist">1,374 m to finish</div><div class="progress"><div id="bar"></div></div><div class="small" id="penalty">Penalty +0s</div><div class="small" id="nextGate">Next: 48m · LEFT</div></div><div class="controls"><button data-key="brake" class="label">BRAKE</button><button data-key="tuck" class="label">TUCK</button></div></div></div>
-<div class="panel" id="mid"><div class="intro"><div class="brand">PARK CITY / SUMMIT SERIES</div><h1 id="title">Alpine Rush</h1><p id="description">Choose a summit descent, racer and snow conditions.</p></div>
+
+/* v0.5: browser touch layout, safe areas, and dynamic viewport sizing. */
+:root{--app-height:100vh;--pad-gap:8px}
+@supports(height:100dvh){:root{--app-height:100dvh}}
+html{height:100%;touch-action:auto;overscroll-behavior:none}
+body{position:fixed;inset:0 auto auto 0;width:100%;height:var(--app-height);touch-action:auto;overscroll-behavior:none}
+#view{touch-action:none;-webkit-user-select:none;user-select:none}
+#hud{touch-action:none}
+#mid{max-height:calc(var(--app-height) - max(24px,env(safe-area-inset-top)) - max(16px,env(safe-area-inset-bottom)));touch-action:pan-y;-webkit-overflow-scrolling:touch}
+#mid button,#mid select,.actions button{touch-action:manipulation}
+button,select{-webkit-tap-highlight-color:transparent}
+.controls{touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;gap:var(--pad-gap);align-items:stretch}
+.controls button{touch-action:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0;line-height:1;border:1px solid #b9d8ec90;background:#102d47d9;box-shadow:0 3px 9px #102e4b30}
+.controls button .glyph{font-size:28px;line-height:1;font-weight:800;pointer-events:none}
+.controls button .control-label{font-size:10px;font-weight:800;letter-spacing:.5px;pointer-events:none}
+.controls button.pressed{background:#377ca7;border-color:#b9ebff;box-shadow:inset 0 0 0 2px #b9ebff80}
+.controls .brake-icon{display:flex;align-items:center;justify-content:center;gap:5px;width:26px;height:27px}.controls .brake-icon::before,.controls .brake-icon::after{content:"";width:6px;height:20px;border-radius:2px;background:currentColor}
+.controls button[data-key=brake].pressed{background:#a8433e;border-color:#ffd0bb}
+.controls button[data-key=tuck].pressed{background:#277e6d;border-color:#b4f1df}
+body:not([data-play=race]) .controls{visibility:hidden;pointer-events:none}
+.touch-help{display:none}
+#credits{bottom:max(2px,env(safe-area-inset-bottom));font-size:9px}
+@media(pointer:coarse),(max-width:700px){
+  #hud{padding-top:max(8px,env(safe-area-inset-top));padding-right:max(10px,env(safe-area-inset-right));padding-left:max(10px,env(safe-area-inset-left));padding-bottom:calc(max(10px,env(safe-area-inset-bottom)) + 16px)}
+  .bottom{gap:0;align-items:stretch;padding:0;justify-content:space-between}
+  .controls{--pad-gap:6px}
+  .controls button,.controls button.label{width:clamp(59px,18vw,88px);height:clamp(65px,10.5vh,84px);font-size:12px;border-radius:15px}
+  .controls button .glyph{font-size:28px}
+  .controls button .control-label{font-size:11px}
+  .actions button{min-height:44px;padding:8px 12px;font-size:13px}
+  #mid select{font-size:16px;min-height:44px}
+  #mid .options select{font-size:16px}
+  #mid .map-toggle button{min-height:44px;white-space:nowrap}
+  #mid .touch-help{display:block;font-size:12px;line-height:1.4;color:#b6d4e8;text-align:center;margin:7px 0 5px}
+  #mid .keys,#mid.paused .touch-help{display:none}
+  #mid #start,#mid #restart{min-height:48px}
+  .top{gap:7px}
+  .top .panel{padding:7px 9px}
+  .top .value{font-size:23px}
+  .telemetry{gap:7px;font-size:10px;flex-wrap:wrap}
+  .wx{max-width:160px}
+  #credits{font-size:8px;max-width:95%;line-height:1.15}
+  body:not([data-play=race]) #hud .top{visibility:hidden}
+}
+@media(max-width:700px) and (orientation:portrait){
+  .top{display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,1fr);align-items:start}
+  .top>div:first-child{min-width:0}
+  .top>div:nth-child(2){min-width:0}
+  .wx{max-width:none}
+  .stats{gap:8px;justify-content:space-between}
+  .stats .small{font-size:9px}
+  .course{position:static;transform:none;width:auto;grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;row-gap:3px}
+  .course .brand{font-size:11px;letter-spacing:0}
+  .course #dist{text-align:right}
+  .course .progress{grid-column:1/-1;margin-top:0;height:4px}
+  .course #nextGate{text-align:right}
+  .course .small{font-size:10px}
+  #mid{width:calc(100% - 20px)}
+  #routeMap{height:clamp(150px,28vh,250px)}
+  #notice{font-size:12px}
+}
+@media(pointer:coarse) and (orientation:landscape){
+  #hud{padding-bottom:calc(max(7px,env(safe-area-inset-bottom)) + 12px)}
+  .controls button,.controls button.label{width:clamp(65px,10vw,92px);height:clamp(58px,18vh,78px)}
+  .controls button .glyph{font-size:25px}
+  .course{position:absolute;top:max(8px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:155px}
+  .wx{max-width:170px}
+  .top .value{font-size:21px}
+  .stats{gap:10px}
+  .telemetry{font-size:9px}
+  .actions button{min-height:44px}
+  #mid{width:min(860px,calc(100% - max(26px,env(safe-area-inset-left)) - max(26px,env(safe-area-inset-right))))}
+  #mid #selection{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:12px}
+  #mid .options{grid-template-columns:1fr 1fr;gap:6px}
+  #routeMap{height:clamp(125px,43vh,235px)}
+  #mid .intro p{display:none}
+  #mid .intro{margin-bottom:4px}
+  #mid .intro h1{font-size:28px}
+  #notice{font-size:12px}
+}
+@media(max-width:360px) and (orientation:portrait){.controls button,.controls button.label{width:64px;height:64px}.top .value{font-size:20px}.stats{gap:5px}.actions button{padding:6px 9px}.telemetry{font-size:9px}.map-toggle button{padding:5px 7px}}
+@media(max-height:700px) and (max-width:700px) and (orientation:portrait){#routeMap{height:clamp(135px,24vh,175px)}#mid{padding:11px 13px}#mid .intro p{margin:3px 0}#mid .touch-help{margin:4px 0}#mid .field-label{margin-top:6px}}
+</style></head><body data-play="menu">
+<canvas id="view" tabindex="0"></canvas><div id="hud"><div class="top"><div class="panel"><div class="brand">ALPINE RUSH / V0.5</div><div class="stats"><div><div id="speed" class="value">0</div><div class="small">MPH</div></div><div><div id="time" class="value">0.0</div><div class="small">SECONDS</div></div><div><div id="gates" class="value">0/18</div><div class="small">GATES</div></div></div><div class="telemetry"><span id="edgeLabel">Edge 0°</span><span id="gripLabel">Grip 100%</span><span id="slipLabel">Slip 0</span></div><div class="grip"><div id="gripBar"></div></div></div><div><div class="panel wx"><div class="brand" id="weatherlabel">WEATHER</div><strong id="condition">Loading weather…</strong><div class="small" id="weatherdetail">Estimating slope conditions</div><div class="small" id="physics">Physics loading</div></div><div class="actions"><button id="camera">Camera</button><button id="pause">Pause</button></div></div><div class="panel course"><div class="brand" id="courseName">SUMMIT DESCENT</div><div class="small" id="dist">1,374 m to finish</div><div class="progress"><div id="bar"></div></div><div class="small" id="penalty">Penalty +0s</div><div class="small" id="nextGate">Next: 48m · LEFT</div></div></div>
+<div id="notice" role="status" aria-live="polite"></div><div class="bottom"><div class="controls" data-pad="steer" aria-label="Steering controls"><button data-key="left" aria-label="Hold to carve left" aria-pressed="false"><span class="glyph">‹</span><span class="control-label">LEFT</span></button><button data-key="right" aria-label="Hold to carve right" aria-pressed="false"><span class="glyph">›</span><span class="control-label">RIGHT</span></button></div><div class="controls" data-pad="speed" aria-label="Speed controls"><button data-key="brake" class="label" aria-label="Hold to brake" aria-pressed="false"><span class="glyph brake-icon" aria-hidden="true"></span><span class="control-label">BRAKE</span></button><button data-key="tuck" class="label" aria-label="Hold to tuck" aria-pressed="false"><span class="glyph">»</span><span class="control-label">TUCK</span></button></div></div></div>
+<div class="panel" id="mid"><div class="intro"><div class="brand">PARK CITY / SUMMIT SERIES · V0.5</div><h1 id="title">Alpine Rush</h1><p id="description">Choose a summit descent, racer and snow conditions.</p></div>
 <div id="selection"><div class="setup"><label for="route" class="brand route-label">STARTING POSITION / TRAIL</label><select id="route" aria-label="Summit starting position"></select><div id="routeInfo" class="small route-info"></div>
-<div class="options"><div><label for="mode" class="brand field-label">SNOW CONDITIONS</label><select id="mode" aria-label="Weather mode"><option value="live">Live weather</option><option value="groomed">Groomed preview</option><option value="powder">Powder preview</option><option value="ice">Icy preview</option><option value="storm">Storm preview</option></select></div><div><label for="racer" class="brand field-label">RACER</label><select id="racer" aria-label="Select racer"><option value="red">27 · Red / charcoal</option><option value="blue">38 · Blue / white</option></select></div></div></div>
+<div class="options"><div><label for="mode" class="brand field-label">SNOW CONDITIONS</label><select id="mode" aria-label="Weather mode"><option value="live">Live weather</option><option value="groomed">Groomed preview</option><option value="powder">Powder preview</option><option value="ice">Icy preview</option><option value="storm">Storm preview</option></select></div><div><label for="racer" class="brand field-label">RACER</label><select id="racer" aria-label="Select racer"><option value="red">27 · Red</option><option value="blue">38 · Blue</option></select></div></div></div>
 <div class="map-panel"><div class="map-tools"><span class="brand">TRAIL MAP</span><div class="map-toggle"><button id="mapDetail" aria-pressed="true">Course detail</button><button id="mapOverview" aria-pressed="false">Resort overview</button></div></div><canvas id="routeMap" width="620" height="360" aria-label="Topographic ski trail map with selected course, start and finish"></canvas><div class="mapkey"><span><i style="background:#e85e32"></i>Selected</span><span><i style="background:#398761"></i>Easy</span><span><i style="background:#397db4"></i>Intermediate</span><span><i style="background:#303341"></i>Advanced / expert</span></div></div></div>
-<button id="start">Start race</button><button id="restart" class="secondary hidden">Restart race</button><p class="keys">← → Carve · ↑ Tuck · ↓ Brake · C Camera · Esc Pause</p><div id="best" class="small"></div><div class="small" style="margin-top:8px;text-align:center">Style D · Simulation · Version 0.4</div></div><div id="credits">USGS 3DEP terrain · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> · Unofficial game</div><div id="loading" class="loading"><span>Preparing the mountain…</span></div>
-<script src="./babylon.js"></script><script src="./HavokPhysics_umd.js"></script><script src="./terrain03.js?v=04"></script><script src="./simulation.js?v=04"></script><script src="./racer.js?v=04"></script><script src="./ski-audio.js?v=04"></script><script src="./trail-map.js?v=04"></script><script src="./game.js?v=04"></script></body></html>
+<p class="touch-help">Hold steering and tuck or brake together. Slide your thumbs to switch.</p><button id="start">Start race</button><button id="restart" class="secondary hidden">Restart race</button><p class="keys">← → Carve · ↑ Tuck · ↓ Brake · C Camera · Esc Pause</p><div id="best" class="small"></div><div class="small" style="margin-top:8px;text-align:center">Style D · Simulation · Version 0.5</div></div><div id="credits">USGS 3DEP terrain · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> · Unofficial game</div><div id="loading" class="loading"><span>Preparing the mountain…</span></div>
+<script src="./babylon.js"></script><script src="./HavokPhysics_umd.js"></script><script src="./terrain03.js?v=05"></script><script src="./simulation.js?v=05"></script><script src="./racer.js?v=05"></script><script src="./ski-audio.js?v=05"></script><script src="./trail-map.js?v=05"></script><script src="./touch-controls.js?v=05"></script><script src="./game.js?v=05"></script></body></html>

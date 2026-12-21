@@ -1,4 +1,4 @@
-# Alpine Rush — Park City | v0.4 Summit Series
+# Alpine Rush — Park City | v0.5 iPhone / Touch Edition
 
 Original 3D browser skiing game. Style D semi-realistic sports graphics, selectable racers and simulation handling. Not affiliated with Park City Mountain and not a navigation or ski-training aid.
 
@@ -6,7 +6,7 @@ Original 3D browser skiing game. Style D semi-realistic sports graphics, selecta
 
 1. Extract this ZIP. Upload ALL extracted files to the same publishing directory in your existing repository, replacing files with matching names. Do not upload the ZIP itself or an extra enclosing folder.
 2. Continue using your existing GitHub Pages settings (main branch / root or your current publishing folder). No additional GitHub Actions workflow, build process, backend or API key is needed.
-3. After Pages completes deployment, open https://coyote612.github.io/AplineRush/?v=0.4 to bypass old HTML browser cache. Check that the HUD shows ALPINE RUSH / V0.4 and the starting-position selector is present.
+3. After Pages completes deployment, open https://coyote612.github.io/AplineRush/?v=0.5 to bypass old HTML browser cache. Check that the HUD shows ALPINE RUSH / V0.5 and the starting-position selector is present.
 4. For local testing, serve this directory with `python3 -m http.server 8000` and visit http://localhost:8000. Do not open index.html directly via file:// (JSON and WASM need HTTP).
 
 Babylon.js 9.40.0 and Havok 1.3.14 are included; Internet access is needed for updated weather only. The bundled terrain and game run on static hosting.
@@ -24,6 +24,16 @@ Babylon.js 9.40.0 and Havok 1.3.14 are included; Internet access is needed for u
 | Upper Bonanza area | Parley's Park | Intermediate | 1925 m | 389 m |
 
 Select the departure and trail from the grouped selector before racing. The overview includes 247 named downhill trail ways (individual segments may share names; includes neighboring mapped pistes), and highlights the selected route. The upper Bonanza departures are easier high-mountain alternatives, not the highest summit. The courses follow smoothed geographic centerlines of selected mapped trail segments, not every possible resort trail or complete official trail extents. Race gates, course width, terrain dressing and vegetation are original simulated approximations. The skier is confined to a guided race corridor, not free-roaming. Difficulty labels are mapped classifications, not current operational or safety guidance. Elevations/distances are estimates from the included geospatial data.
+
+## New in v0.5 — iPhone browser controls
+- Open the game in Safari on an iPhone. There is no app installation, permission prompt, or additional GitHub build required.
+- Left thumb: hold LEFT or RIGHT to carve. Slide between the two buttons without lifting your thumb to change direction. The gap/outside the pad releases steering.
+- Right thumb: hold TUCK to accelerate or BRAKE to slow down. Slide between the two buttons to switch. The two pads are independent and support simultaneous touches.
+- A highlighted button shows its active input. Let go to release the action. Touches are tracked individually, and releasing one does not release the other.
+- Larger control targets, iPhone safe-area spacing, dynamic Safari viewport sizing, and a reflowed HUD work in portrait and landscape. Landscape is recommended for a wider view of the trail. Camera and Pause targets are enlarged. Pinch/scroll gestures are suppressed in the play area while the course menu remains scrollable.
+- Turning the phone between portrait and landscape during a race pauses the run and clears current inputs. Resume when ready. Browser blur, page hiding, and cancelled touches also clear inputs, preventing stuck steering.
+- Desktop keyboard and mouse controls remain supported. Physics, terrain, sound effects, weather and personal-best records from v0.4 are unchanged.
+- Optionally, Safari's Share → Add to Home Screen can provide a more app-like viewport; it is not required to play and does not add offline caching.
 
 ## New in v0.4
 - Pause → Resume race or Restart race. Restart clears progress, elapsed time, gates, penalties and crash state; it preserves the selected racer, trail, camera and locked race weather. Personal bests are recorded separately from v0.3 due to the faster launch.
@@ -53,6 +63,8 @@ Weather: Open-Meteo https://open-meteo.com/en/docs, CC BY 4.0 https://creativeco
 
 ## Verification
 
-Run `node simulation.test.js` for deterministic physics and completion tests across seven routes and four surfaces (28 combinations). Desktop Chromium with Havok enabled verified both map views, the 10 m/s launch, pause/resume, restarting with progress and penalties reset, racer and weather selection preserved, hard-carve and off-course impact sound triggers, silence while paused, and the below-skier gate notification. Weather requests were deliberately blocked for fallback testing. Sound event generation was checked programmatically, not auditioned through physical speakers. Live weather availability, physical iPhone Safari and performance on all GPUs are not verified by that test. If Havok is unsupported, the custom skier dynamics remain available.
+Run `node touch-controls.test.js` for independent touch and keyboard input state tests. Run `node simulation.test.js` for deterministic physics and completion tests across seven routes and four surfaces (28 combinations). v0.5: Chromium iPhone 13 mobile emulation (390×664 portrait and 844×390 landscape) with real browser touch-event dispatch verified simultaneous left/right pad touches, sliding between buttons, releasing an individual finger while keeping the other active, touch cancellation, keyboard coexistence, pause clearing controls, and orientation-change auto-pause. No page JavaScript errors occurred. Physical iPhone Safari, hardware-specific performance, and actual safe-area inset behavior were not tested.
+
+v0.4: Desktop Chromium with Havok enabled verified both map views, the 10 m/s launch, pause/resume, restarting with progress and penalties reset, racer and weather selection preserved, hard-carve and off-course impact sound triggers, silence while paused, and the below-skier gate notification. Weather requests were deliberately blocked for fallback testing. Sound event generation was checked programmatically, not auditioned through physical speakers. Live weather availability, physical iPhone Safari and performance on all GPUs are not verified by that test. If Havok is unsupported, the custom skier dynamics remain available.
 
 Babylon.js Apache 2.0 and Havok MIT licenses are included.

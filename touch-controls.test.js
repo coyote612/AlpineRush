@@ -1,0 +1,11 @@
+const assert=require('node:assert/strict'),{createInputState}=require('./touch-controls.js');
+let last;const input=createInputState(s=>last=s);
+input.pointer(1,'left');input.pointer(2,'tuck');assert(last.left&&last.tuck&&!last.right&&!last.brake);
+input.pointer(1,'right');assert(!last.left&&last.right&&last.tuck);
+input.pointer(2,null);assert(last.right&&!last.tuck);
+input.key('ArrowRight','right');input.pointer(1,null);assert(last.right);
+input.key('KeyD','right');input.key('ArrowRight',null);assert(last.right);
+input.key('KeyD',null);assert(!last.right);
+input.pointer(3,'brake');input.pointer(4,'brake');input.pointer(3,null);assert(last.brake);
+input.pointer(5,'left');input.clear();assert.deepEqual(last,{left:false,right:false,tuck:false,brake:false});
+console.log('PASS independent multi-touch, slide transition, release, keyboard coexistence, duplicate press, clear');
