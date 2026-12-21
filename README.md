@@ -1,31 +1,41 @@
-# Alpine Rush — Park City | prototype 0.1
+# Alpine Rush — Park City | v0.2 Simulation Edition
 
-A browser-based original ski race over a smoothed and sampled real Park City mountain elevation grid. Unofficial fan project; not affiliated with Park City Mountain or a navigation tool.
+Original ski racing game using an elevation grid from Park City, Utah. Style D: cool, clean, semi-realistic sports rendering. Not affiliated with Park City Mountain; not a navigation or training simulator.
 
-## Deploy
-1. Extract the ZIP.
-2. Upload every file at the same level to the root of a GitHub repository (or the selected Pages publishing folder).
-3. In GitHub, go to Settings → Pages → Deploy from a branch, select main and / (root), then save. Open the published Pages URL.
-4. For local testing, run `python3 -m http.server 8000` in the extracted folder and visit http://localhost:8000. Do not double-click index.html: browser security can block local JSON/WASM fetches.
+## Deploy to GitHub Pages
+1. Extract this ZIP and upload all extracted files to the publishing directory of your GitHub repository. If you have v0.1, replace matching files and add the new ones.
+2. Settings → Pages → Deploy from a branch → main → / (root), or use your existing publishing folder.
+3. Open the published HTTPS URL. For local use, run `python3 -m http.server 8000` from the extracted folder, then visit http://localhost:8000. Do not open index.html directly through file:// because JSON and WASM fetches may be blocked.
+4. No build workflow, API key, backend or extra dependencies are required. Babylon.js 9.40.0 and Havok 1.3.14 are bundled. Network connectivity is required for fresh model weather, but not for graphics or simulation.
 
-No build workflow, key, account or backend is required. The game uses bundled Babylon.js 9.40.0 and Havok 1.3.14. Live model weather requires internet. If unavailable, it uses recently cached conditions (up to 3 hours) or clearly labeled demo conditions. Havok initialization falls back to custom arcade physics if unsupported.
+## Race controls
+- Arrow Left / Right or A / D: edge the skis, carve, and transfer weight. Release to realign gradually.
+- Arrow Up or W: tuck to reduce aerodynamic drag; hold at low speeds to pole-push.
+- Arrow Down or S: brake using snow-dependent grip.
+- C / Camera: chase, first-person, wide. Escape / Pause: pause and resume.
+- Mobile: hold directional and tuck/brake controls; multiple touches supported.
+- Select racer 27 (red/charcoal) or 38 (blue/white) before starting. Both share the same underlying physics.
+- Clear 18 original racing gates. A missed gate adds 3 seconds; a hard edge-of-course impact adds 5 seconds.
+- The HUD displays estimated edge angle, remaining grip and lateral slip (m/s). When the grip meter drops, release the edge or brake.
 
-## Gameplay
-- Arrow keys / WASD: left/right to steer; up to tuck; down to brake.
-- Mobile: hold on-screen buttons; multiple touches for steering and tuck.
-- C / Camera: chase, first-person, wide.
-- Escape / Pause: pause and resume. The game also pauses on tab visibility changes.
-- Clear all 18 gates. Miss: +3 sec; edge impact: +5 sec.
-- Choose live weather, groomed/powder/ice/storm previews and four provisional lighting/art presets before racing.
-- Personal best is stored locally across all modes (not a comparable official leaderboard).
+## New in 0.2
+- Original procedural 3D racers with individual legs, knee guards, boots, curved skis, poles, helmet, mirrored goggles, bib numbers and interchangeable colorways.
+- Live articulation: lean, tuck, asymmetric knee flex, arm position, ski edging and weight transfer visualization.
+- Style D lighting with sky gradient, procedural snow grain/corduroy, detailed spruce models, distant illustrative mountain skyline, richer flag geometry and performance-conscious mesh batching.
+- Deterministic 120 Hz arcade-simulation dynamics: horizontal gravity projected from two-axis slope gradient, speed-dependent ski sidecut, lateral grip/edge loading, skidding, snow drag, aerodynamic tuck, snow-specific braking, deterministic gusts and boundary recovery.
+- Groomed, soft, powder, wet and icy handling. Custom presets for groomed, powder, ice and storm. Live weather can also infer soft/wet conditions.
+- Per-snow-type local personal bests separate from v0.1 records. Weather and racer selection are locked while paused. Conditions are fixed at race start.
+- Havok static terrain and dynamic snow-impact collision particles; skier movement is purpose-built numerical dynamics, not a full biomechanical rigid-body model.
+- Three camera views, synthesized gate/crash sounds, snow spray, keyboard/touch input, pause on hidden tab.
 
-## Terrain and weather
-493 real Copernicus DEM GLO-90 elevation samples in a rotated 17×29 grid, acquired Dec 21, 2026; the 1.37 km fictional course is smoothed for playability. Width, course markers, trees, snow materials, and skier are procedural placeholders and are NOT surveyed trail features. The sampling script is included. Future work: replace with locally verified USGS 3DEP terrain and Blender assets.
+## Terrain & weather
+493 Copernicus DEM GLO-90 elevation samples, rotated 17×29 grid from Dec 21, 2026, original 1.37 km course. The terrain is smoothed/interpolated for playability; the distant skyline is procedural scenery beyond the measured data. This is not a replica of any named real trail. Real USGS high-resolution geographic terrain is a future enhancement.
 
-Elevation source: Open-Meteo Elevation API, https://open-meteo.com/en/docs/elevation-api. Copernicus DEM GLO-90, 2021 release, https://doi.org/10.5270/ESA-c5d3d65. Data processed, interpolated and modified. Open-Meteo weather model data, https://open-meteo.com/en/docs, CC BY 4.0, https://creativecommons.org/licenses/by/4.0/. Free API for noncommercial use only. Weather sampled at a representative mountain location, not on-piste observations. Recent snow is summed from the prior 24 completed model hours; surface types are inferred. Actual skier movement is custom slope/drag/steering dynamics; Havok provides static terrain and dynamic impact particle collisions, not a full biomechanics simulation.
+Elevation: Open-Meteo Elevation API, https://open-meteo.com/en/docs/elevation-api; Copernicus DEM GLO-90 2021, https://doi.org/10.5270/ESA-c5d3d65. Data modified. Weather: Open-Meteo https://open-meteo.com/en/docs, CC BY 4.0 https://creativecommons.org/licenses/by/4.0/. Free API is for noncommercial use. A representative mountain model grid point is used, not actual groomer reports or on-piste readings. Recent snowfall is summed across 24 completed model hours. Surface type and grip are approximated, not measured. Weather refreshes every 15 minutes without changing an in-progress race. If unavailable, cached conditions up to 3 hours old or explicitly labeled demo conditions are used.
 
-## Artwork
-The current 3D objects are original procedural placeholders. Concept sheets provided in chat are inspiration; they are not finished production assets or part of this playable build.
+## Tests
+Run `node simulation.test.js` optionally to check grip, steering symmetry, snow drag, tucking, braking, stall push, collision recovery and finite integration. Node is not needed to serve or play the game. See source modules: simulation.js (physics), racer.js (original articulated model), game.js (scene, input, UI and weather).
+ 
+Racers, terrain dressing and scenery use procedural original assets rather than finished textured Blender models. Mobile GPU performance and actual iPhone Safari still require device testing. If Havok is unsupported the custom simulation remains available; Havok requires WebAssembly SIMD.
 
-## Licenses
-Babylon.js Apache 2.0 and Havok MIT licenses included. See respective license files.
+Bundled Babylon.js Apache 2.0 and Havok MIT licenses included.
