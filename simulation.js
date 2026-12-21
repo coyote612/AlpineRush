@@ -1,14 +1,14 @@
-/* Alpine Rush v0.2 — deterministic ski dynamics (SI units). */
+/* Alpine Rush v0.3 — deterministic ski dynamics (SI units). */
 (function(root){
 'use strict';
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const lerp=(a,b,t)=>a+(b-a)*t;
 const profiles={
-  groomed:{grip:.95,glide:.026,plow:0,edgeResponse:4.2,spray:.65},
-  soft:{grip:.76,glide:.038,plow:.016,edgeResponse:3.5,spray:1.1},
-  powder:{grip:.57,glide:.047,plow:.045,edgeResponse:2.7,spray:2.0},
-  ice:{grip:.37,glide:.014,plow:0,edgeResponse:2.4,spray:.25},
-  wet:{grip:.70,glide:.06,plow:.022,edgeResponse:3.1,spray:.9}
+  groomed:{grip:1.38,glide:.012,plow:0,edgeResponse:7.2,spray:.65},
+  soft:{grip:1.08,glide:.022,plow:.009,edgeResponse:6.0,spray:1.1},
+  powder:{grip:.84,glide:.033,plow:.024,edgeResponse:4.8,spray:2.0},
+  ice:{grip:.66,glide:.008,plow:0,edgeResponse:4.2,spray:.25},
+  wet:{grip:1.02,glide:.037,plow:.012,edgeResponse:5.7,spray:.9}
 };
 const fresh=(x=0,z=0)=>({x,z,vx:0,vz:5.5,yaw:0,edge:0,tuck:0,brake:0,slip:0,load:0,air:0,verticalV:0,airOffset:0,speed:5.5,slope:0,turnRadius:Infinity,stalled:0,grip:0});
 function step(s,keys,terrain,weather,dt){
@@ -24,30 +24,30 @@ function step(s,keys,terrain,weather,dt){
   const denom=1+gx*gx+gz*gz, normal=9.81/Math.sqrt(denom);
   let ax=-9.81*gx/denom, az=-9.81*gz/denom;
   // Edge angle and ski sidecut set desired radius. Available grip limits lateral load.
-  const edgeAngle=Math.abs(s.edge)*.97, radius=22/Math.max(.045,Math.sin(edgeAngle));
+  const edgeAngle=Math.abs(s.edge)*.97, radius=16/Math.max(.045,Math.sin(edgeAngle));
   const req=speed*speed/radius, capacity=normal*p.grip*(1-.15*s.tuck);
   s.turnRadius=radius; s.load=Math.abs(steer)>.01?req/Math.max(.1,capacity)*Math.abs(s.edge):0;
   const rightX=Math.cos(s.yaw),rightZ=-Math.sin(s.yaw);
   const forwardX=Math.sin(s.yaw),forwardZ=Math.cos(s.yaw);
   const cross=s.vx*rightX+s.vz*rightZ, along=s.vx*forwardX+s.vz*forwardZ;
   // Yaw changes with carving input. Grip saturation causes drift instead of instant turning.
-  const desiredYawRate=clamp(speed/radius,0,.88)*Math.sign(s.edge);
+  const desiredYawRate=clamp(speed/radius+.13*Math.abs(s.edge),0,1.18)*Math.sign(s.edge);
   const actualYawRate=clamp(desiredYawRate,-capacity/Math.max(3,speed),capacity/Math.max(3,speed));
   s.yaw=clamp(s.yaw+actualYawRate*dt,-1.22,1.22);
   // With center/released edge, skis progressively realign with the fall line.
-  if(!steer)s.yaw=smooth(s.yaw,0,.85);
-  const drift=clamp(-cross*(1.9+2.9*Math.abs(s.edge)), -capacity,capacity);
+  if(!steer)s.yaw=smooth(s.yaw,0,1.75);
+  const drift=clamp(-cross*(3.2+4.9*Math.abs(s.edge)), -capacity,capacity);
   ax+=rightX*drift; az+=rightZ*drift;
-  const drag=(p.glide*normal+p.plow*speed+(.0028-.00165*s.tuck)*speed*speed+normal*.34*s.brake+Math.abs(cross)*.055);
+  const drag=(p.glide*normal+p.plow*speed+(.0019-.00135*s.tuck)*speed*speed+normal*.34*s.brake+Math.abs(cross)*.055);
   if(speed>.1){ax-=drag*s.vx/speed;az-=drag*s.vz/speed;}
-  if(braking){const stop=Math.min(speed/dt,normal*1.05*p.grip);ax-=stop*s.vx/Math.max(.1,speed);az-=stop*s.vz/Math.max(.1,speed);}
+  if(braking){const stop=Math.min(speed/dt,normal*1.18*p.grip);ax-=stop*s.vx/Math.max(.1,speed);az-=stop*s.vz/Math.max(.1,speed);}
   // Wind is a small cross-slope force; deterministic gusts.
   ax+=Math.sin(s.z*.021)*Math.max(0,(weather.wind||0)-12)*.004;
   // Pole-push when stalled; hold tuck to skate over a shallow crest.
-  if(speed<3.2&&keys.tuck&&!braking){az+=2.7; s.stalled=0;} else s.stalled=speed<1? s.stalled+dt:0;
+  if(speed<4.3&&keys.tuck&&!braking){az+=3.5; s.stalled=0;} else s.stalled=speed<1? s.stalled+dt:0;
   s.vx+=ax*dt;s.vz+=az*dt;
   if(s.vz<0){s.vz=0;s.vx*=.95;} // no uphill skating/backward racing
-  const max=47, mag=Math.hypot(s.vx,s.vz);
+  const max=55, mag=Math.hypot(s.vx,s.vz);
   if(mag>max){s.vx*=max/mag;s.vz*=max/mag;}
   if(braking&&Math.hypot(s.vx,s.vz)<.28){s.vx=0;s.vz=0;}
   s.x+=s.vx*dt;s.z+=s.vz*dt;
@@ -56,6 +56,6 @@ function step(s,keys,terrain,weather,dt){
   s.slope=Math.atan(-gz);
   return s;
 }
-function rebound(s,cx,side,crash){s.x=cx+side*27.4;s.vx=-side*Math.max(1.6,Math.abs(s.vx)*.28);s.vz*=crash?.45:.85;s.yaw=-side*.20;s.edge=0;}
+function rebound(s,cx,side,crash,width=28){s.x=cx+side*(width-.55);s.vx=-side*Math.max(1.6,Math.abs(s.vx)*.28);s.vz*=crash?.45:.85;s.yaw=-side*.20;s.edge=0;}
 const api={fresh,step,rebound,profiles};if(typeof module!=='undefined')module.exports=api;else root.SkiSim=api;
 })(typeof window!=='undefined'?window:globalThis);
