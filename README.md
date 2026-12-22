@@ -1,12 +1,12 @@
-# Alpine Rush — Park City | v1.0 Camera and Solid Snow Edition
+# Alpine Rush — Park City | v1.2 Flat Deployment Edition
 
 Original 3D browser skiing game. Enhanced semi-realistic sports graphics, selectable racers and simulation handling. Not affiliated with Park City Mountain and not a navigation or ski-training aid.
 
 ## GitHub Pages
 
-1. Extract this ZIP. Upload ALL extracted files, including the assets/ folder, to the same publishing directory in your existing repository, replacing files with matching names. Do not upload the ZIP itself or an extra enclosing folder.
+1. Extract this ZIP. Upload ALL extracted files to the same publishing directory in your existing repository, replacing files with matching names. All files are in one flat directory. Do not upload the ZIP itself or an extra enclosing folder.
 2. Continue using your existing GitHub Pages settings (main branch / root or your current publishing folder). No additional GitHub Actions workflow, build process, backend or API key is needed.
-3. After Pages completes deployment, open https://coyote612.github.io/AlpineRush/?v=1.0 to bypass old HTML browser cache. Check that the HUD shows ALPINE RUSH / V1.0 and the starting-position selector is present.
+3. After Pages completes deployment, open https://coyote612.github.io/AlpineRush/?v=1.2 to bypass old HTML browser cache. Check that the HUD shows ALPINE RUSH / V1.2 and the starting-position selector is present.
 4. For local testing, serve this directory with `python3 -m http.server 8000` and visit http://localhost:8000. Do not open index.html directly via file:// (JSON and WASM need HTTP).
 
 Babylon.js 9.40.0 and Havok 1.3.14 are included; Internet access is needed for updated weather only. The bundled terrain and game run on static hosting.
@@ -24,6 +24,22 @@ Babylon.js 9.40.0 and Havok 1.3.14 are included; Internet access is needed for u
 | Upper Bonanza area | Parley's Park | Intermediate | 1925 m | 389 m |
 
 Select the departure and trail from the grouped selector before racing. The overview includes 247 named downhill trail ways (individual segments may share names; includes neighboring mapped pistes), and highlights the selected route. The upper Bonanza departures are easier high-mountain alternatives, not the highest summit. The courses follow smoothed geographic centerlines of selected mapped trail segments, not every possible resort trail or complete official trail extents. Race gates, course width, terrain dressing and vegetation are original simulated approximations. The skier is confined to a guided race corridor, not free-roaming. Difficulty labels are mapped classifications, not current operational or safety guidance. Elevations/distances are estimates from the included geospatial data.
+
+## New in v1.2 — Flat deployment and snow texture recovery
+
+- All files, including snow photographs, normal maps, the bundled engine, WASM, data, scripts and asset credits, are in one directory. Paths are relative to the game page, including when hosted in a GitHub Pages project subpath.
+- Photographic snow textures are optional. A missing or invalid image is not assigned to the material; procedurally generated snow color and groomed corduroy remain available and an unavailable normal map is omitted. A bounded timeout prevents a slow texture request from blocking startup indefinitely.
+- Graphics settings, all courses, race physics, camera views, mobile start screen and saved best times are unchanged.
+- Upload every extracted file directly to the same existing GitHub Pages publishing directory. Old assets/ directories are no longer used and may be left in place or removed.
+
+Verification: served from a project-style URL path with no subfolders inside the game directory. Desktop Chromium and Chromium iPhone 13 emulation loaded the root-level JPGs, JSON, JavaScript and Havok WASM, switched all five snow selections, and launched a race. A separate mobile test deliberately returned a missing color JPG and a corrupt normal JPG: all snow materials stayed opaque, the procedural powder texture was used, and the race rendered without a checkerboard or page errors. Physical iPhone Safari and the deployed GitHub site have not been verified for v1.2.
+
+## New in v1.1 — Mobile start menu
+
+- The start button remains visible in a fixed menu footer while course selection, weather, map, instructions and credits scroll independently when necessary. The menu respects mobile safe-area insets and adapts to landscape orientation.
+- Graphics quality moved to a dedicated dialog opened by the Graphics button in the menu header. Performance, Balanced and Ultra retain their existing behavior and saved preference.
+- Smaller screens may scroll to see the full trail map and instructions, but do not need to scroll to start a race. Race selection, touch controls, physics, terrain and existing personal bests are unchanged.
+- Browser integration tests in Chromium mobile emulation verified the start button was on-screen and tappable at 320×480, 375×548, 390×664, 430×739, 667×320, 844×390 and 1024×768 CSS-pixel viewports. Graphics preference, selected racer and snow conditions, chute launch, pause and return to menu passed with no page errors. Physical iPhone Safari and GitHub Pages deployment have not been tested for this version.
 
 ## New in v1.0 — Camera visibility and solid snow
 
@@ -69,7 +85,7 @@ Local assets from [Poly Haven](https://polyhaven.com/) — public-domain CC0:
 - [Snow Field (Pure Sky)](https://polyhaven.com/a/snow_field_puresky): 1K HDR environment.
 - License: [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/).
 
-All assets are bundled; keep the `assets/` directory intact when uploading.
+All assets are bundled in the root directory (no assets folder is needed).
 
 ## New in v0.6 — Pause menu and triple-tap boost
 - Pause menu now provides Resume race, Restart race, and Main menu. Resume preserves current race state; Restart clears the run and returns to the same summit with the same locked weather/racer; Main menu abandons the run, restores the course/racer/weather selectors, and stops the skier. Current selections remain as defaults and the player can select a different course.
