@@ -22,9 +22,9 @@ function makeTerrain(B,scene,data,course,material,farMaterial){
  function surfaceColor(x,z,y){
   let slope=Math.hypot(course.worldHeight(x+8,z)-course.worldHeight(x-8,z),course.worldHeight(x,z+8)-course.worldHeight(x,z-8))/16;
   let noise=(Math.sin(x*.018+Math.sin(z*.012)*2)*Math.cos(z*.023)+Math.sin(x*.055-z*.031)*.4)*.5+.5;
-  let rock=clamp((slope-.40)*1.2+(noise-.5)*.56,0,.83);
+  let rock=clamp((slope-.68)*1.35+(noise-.5)*.18,0,.72);
   let ridge=clamp((y+data.base-2890)/230,0,1);
-  rock*=.38+.75*ridge;let tint=.83+.17*noise;
+  rock*=.38+.75*ridge;let tint=.97+.03*noise;
   return [lerp(tint,.40,rock),lerp(tint,.37,rock),lerp(tint,.33,rock),1];
  }
  function grid(name,x0,z0,x1,z1,w,h,fn,hole){
@@ -37,7 +37,7 @@ function makeTerrain(B,scene,data,course,material,farMaterial){
  }
  const far=grid('Park City regional terrain',data.xmin,data.zmin,data.xmax,data.zmax,nx,nz,course.worldHeight,true);
  const near=grid('detailed summit terrain',patch.x0,patch.z0,patch.x1,patch.z1,patch.nx,patch.nz,detailed,false);
- return {far,near,height,patch};
+ return {far,near,height,patch,surfaceColor};
 }
 function forest(B,scene,course,data,height,quality){
  let seed=871;const rand=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
@@ -91,19 +91,20 @@ function skiMarks(B,scene,height){
  for(let i=0;i<max*2;i++){const a=i*4;indices.push(a,a+1,a+2,a+1,a+3,a+2);for(let j=0;j<4;j++)normals[(a+j)*3+1]=1}
  const mesh=new B.Mesh('recent paired ski grooves',scene),v=new B.VertexData();v.positions=positions;v.indices=indices;v.normals=normals;v.applyToMesh(mesh,true);mesh.alwaysSelectAsActiveMesh=true;mesh.isPickable=false;
  const m=new B.StandardMaterial('compressed snow trail',scene);m.diffuseColor=new B.Color3(.43,.55,.68);m.emissiveColor=new B.Color3(.33,.45,.56);m.disableLighting=true;m.alpha=.19;m.backFaceCulling=false;m.disableDepthWrite=true;mesh.material=m;
- let last=null,index=0;
+ let last=null,index=0,grooveWidth=.025;
+ function setSnow(p){grooveWidth=p.groove[0];m.alpha=p.groove[1]}
  function clear(){positions.fill(0);mesh.updateVerticesData(B.VertexBuffer.PositionKind,positions,false);last=null;index=0}
  function add(x,z,yaw,gap,edge,progress){
   if(!last||progress<last.progress){clear();last={x,z,yaw,gap,progress};return}
   if(Math.hypot(x-last.x,z-last.z)<1.0)return;
-  const width=.021+Math.abs(edge)*.020;
+  const width=grooveWidth+Math.abs(edge)*.018;
   for(let n=0;n<2;n++){let side=n===0?-1:1,base=(index*2+n)*12,corners=[];
    for(const p of [last,{x,z,yaw,gap,progress}])for(let w of [-width,width]){let sx=p.x+Math.cos(p.yaw)*(side*p.gap+w),sz=p.z-Math.sin(p.yaw)*(side*p.gap+w);corners.push(sx,height(sx,sz)+.21,sz)}
    positions.set(corners,base);
   }
   index=(index+1)%max;last={x,z,yaw,gap,progress};mesh.updateVerticesData(B.VertexBuffer.PositionKind,positions,false);
  }
- return {clear,add};
+ return {clear,add,setSnow};
 }
 root.AlpineVisuals={makeTerrain,forest,skiMarks};
 })(window);

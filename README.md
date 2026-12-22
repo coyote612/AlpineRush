@@ -1,4 +1,4 @@
-# Alpine Rush — Park City | v1.2 Flat Deployment Edition
+# Alpine Rush — Park City | v1.3 Procedural Snow Edition
 
 Original 3D browser skiing game. Enhanced semi-realistic sports graphics, selectable racers and simulation handling. Not affiliated with Park City Mountain and not a navigation or ski-training aid.
 
@@ -6,7 +6,7 @@ Original 3D browser skiing game. Enhanced semi-realistic sports graphics, select
 
 1. Extract this ZIP. Upload ALL extracted files to the same publishing directory in your existing repository, replacing files with matching names. All files are in one flat directory. Do not upload the ZIP itself or an extra enclosing folder.
 2. Continue using your existing GitHub Pages settings (main branch / root or your current publishing folder). No additional GitHub Actions workflow, build process, backend or API key is needed.
-3. After Pages completes deployment, open https://coyote612.github.io/AlpineRush/?v=1.2 to bypass old HTML browser cache. Check that the HUD shows ALPINE RUSH / V1.2 and the starting-position selector is present.
+3. After Pages completes deployment, open https://coyote612.github.io/AlpineRush/?v=1.3 to bypass old HTML browser cache. Check that the HUD shows ALPINE RUSH / V1.3 and the starting-position selector is present.
 4. For local testing, serve this directory with `python3 -m http.server 8000` and visit http://localhost:8000. Do not open index.html directly via file:// (JSON and WASM need HTTP).
 
 Babylon.js 9.40.0 and Havok 1.3.14 are included; Internet access is needed for updated weather only. The bundled terrain and game run on static hosting.
@@ -24,6 +24,17 @@ Babylon.js 9.40.0 and Havok 1.3.14 are included; Internet access is needed for u
 | Upper Bonanza area | Parley's Park | Intermediate | 1925 m | 389 m |
 
 Select the departure and trail from the grouped selector before racing. The overview includes 247 named downhill trail ways (individual segments may share names; includes neighboring mapped pistes), and highlights the selected route. The upper Bonanza departures are easier high-mountain alternatives, not the highest summit. The courses follow smoothed geographic centerlines of selected mapped trail segments, not every possible resort trail or complete official trail extents. Race gates, course width, terrain dressing and vegetation are original simulated approximations. The skier is confined to a guided race corridor, not free-roaming. Difficulty labels are mapped classifications, not current operational or safety guidance. Elevations/distances are estimates from the included geospatial data.
+
+## New in v1.3 — Unified procedural snow
+
+- Snow on the regional mountain, detailed terrain, race surface and starting chute now shares a weather-specific white/blue base. The race surface no longer loads the photographic JPGs. Fine, low-contrast generated color and micro-normal maps use repeating, mipmapped textures; distant terrain uses the same base without details.
+- Groomed snow has approximately 16 cm corduroy ridges. They fade over the outer 3 m of the race course (scaled on the narrow chute). Edge vertex colors blend toward the surrounding terrain, and continuous artificial painted lines are removed; boundary poles and race gates remain in place. This is a visual change only; race-surface geometry and gate placement are unchanged.
+- Powder and storm snow suppress the ridges, while ice has a blue-white tint and tighter directional specular highlights. A sparse procedural specular map approximates crystal glints. Brightened moderately sloped terrain and diffuse blue ambient illumination reduce the contrast between the race piste and the mountain; steep rock shading remains.
+- Snow is implemented with a shared physically inspired Babylon StandardMaterial configuration rather than HDR/PBR, to retain the existing opaque depth-writing and mobile-compatible rendering approach. Balance/Ultra use the generated micro-normal and specular maps. Performance uses albedo and simplified directional lighting without those two maps. No external JPG/HDR (or other image) assets are required; those unused files are no longer included. Distant scenery uses the existing geometry and reduced detail.
+- Weather-dependent ski track width/opacity and spray particle size/lifetime. The existing steering, friction, gate layout, scoring, records, touch controls and v1.1 menu remain unchanged.
+- All files remain flat and relative for GitHub Pages. Old JPG/HDR assets may remain in the repository but are not referenced by this version.
+
+Verification: JavaScript syntax, new snow profile/edge-mask checks, generated albedo pixel range (246–252 for groomed and powder), actual Babylon NullEngine material assignments, graphics quality switching and all existing simulation, gate, pose and touch tests passed. The local Chromium executable was unavailable, so visual rendering in a real browser, physical iPhone performance and the GitHub Pages deployment are not yet verified in this version.
 
 ## New in v1.2 — Flat deployment and snow texture recovery
 
@@ -85,7 +96,7 @@ Local assets from [Poly Haven](https://polyhaven.com/) — public-domain CC0:
 - [Snow Field (Pure Sky)](https://polyhaven.com/a/snow_field_puresky): 1K HDR environment.
 - License: [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/).
 
-All assets are bundled in the root directory (no assets folder is needed).
+These credits describe historical source assets used in earlier versions. v1.3 generates snow without these image files, which are no longer bundled.
 
 ## New in v0.6 — Pause menu and triple-tap boost
 - Pause menu now provides Resume race, Restart race, and Main menu. Resume preserves current race state; Restart clears the run and returns to the same summit with the same locked weather/racer; Main menu abandons the run, restores the course/racer/weather selectors, and stops the skier. Current selections remain as defaults and the player can select a different course.

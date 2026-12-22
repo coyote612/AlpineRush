@@ -1,3 +1,4 @@
+Historical photographic assets (v0.7–v1.2 only; not used or bundled in v1.3).
 Poly Haven (https://polyhaven.com/), CC0 1.0 Universal.
 Snow 01: https://polyhaven.com/a/snow_01
 snow-color.jpg: snow_01_diff_1k.jpg
