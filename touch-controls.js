@@ -4,12 +4,22 @@
 const ACTIONS=['left','right','tuck','brake'];
 const KEYMAP={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',ArrowUp:'tuck',KeyW:'tuck',ArrowDown:'brake',KeyS:'brake'};
 function createInputState(onChange=()=>{}){
-  const pointers=new Map(),keys=new Map();
-  function snapshot(){const result={left:false,right:false,tuck:false,brake:false};for(let value of [...pointers.values(),...keys.values()])if(ACTIONS.includes(value))result[value]=true;return result}
+  const pointers=new Map(),keys=new Map();let serial=0;
+  function set(map,id,action){if(ACTIONS.includes(action)){if(map.get(id)?.action!==action)map.set(id,{action,order:++serial})}else map.delete(id)}
+  function snapshot(){
+    const result={left:false,right:false,tuck:false,brake:false};let latestSteer=null;
+    // Opposing held inputs are resolved by the most recent deliberate direction change.
+    // A repeating key or stationary touch does not steal priority.
+    for(const entry of [...pointers.values(),...keys.values()]){
+      if(entry.action==='left'||entry.action==='right'){if(!latestSteer||entry.order>latestSteer.order)latestSteer=entry}
+      else result[entry.action]=true;
+    }
+    if(latestSteer)result[latestSteer.action]=true;return result;
+  }
   function refresh(){onChange(snapshot())}
   return {
-    pointer(id,action){if(ACTIONS.includes(action))pointers.set(id,action);else pointers.delete(id);refresh()},
-    key(id,action){if(ACTIONS.includes(action))keys.set(id,action);else keys.delete(id);refresh()},
+    pointer(id,action){set(pointers,id,action);refresh()},
+    key(id,action){set(keys,id,action);refresh()},
     clear(){pointers.clear();keys.clear();refresh()},snapshot
   };
 }
@@ -32,7 +42,7 @@ function createTapCombo(onTriple=()=>{},clock=()=>performance.now()){
   function clear(){held.clear();active=null;taps=[]}
   return {down,up,cancel,clear,progress};
 }
-function mountTouchControls({key,isRacing,onPause,onCamera,onBoost=()=>{}}){
+function mountTouchControls({key,isRacing,onPause,onCamera,onBoost=()=>{},onTuckPress=()=>false}){
   const pads=[...document.querySelectorAll('[data-pad]')],buttons=[...document.querySelectorAll('[data-key]')],owners=new Map();
   const combo=createTapCombo(onBoost);
   const state=createInputState(s=>{Object.assign(key,s);for(let button of buttons){const active=s[button.dataset.key];button.classList.toggle('pressed',active);button.setAttribute('aria-pressed',String(active));}});
@@ -41,7 +51,7 @@ function mountTouchControls({key,isRacing,onPause,onCamera,onBoost=()=>{}}){
     return null;
   };
   function begin(id,pad,x,y){
-    if(!isRacing())return false;owners.set(id,pad);const action=target(pad,x,y);state.pointer(id,action);if(action==='tuck')combo.down('p:'+id);return true;
+    if(!isRacing())return false;owners.set(id,pad);const action=target(pad,x,y);state.pointer(id,action);if(action==='tuck'&&!onTuckPress())combo.down('p:'+id);return true;
   }
   function move(id,x,y){const pad=owners.get(id);if(pad){const action=isRacing()?target(pad,x,y):null;if(action!=='tuck')combo.cancel('p:'+id);state.pointer(id,action)}}
   function end(id,completed=false){owners.delete(id);state.pointer(id,null);if(completed&&isRacing())combo.up('p:'+id);else combo.cancel('p:'+id)}
@@ -72,7 +82,7 @@ function mountTouchControls({key,isRacing,onPause,onCamera,onBoost=()=>{}}){
   }
   const actionFor=e=>KEYMAP[e.code]||KEYMAP[e.key]||({a:'left',d:'right',w:'tuck',s:'brake'})[e.key?.toLowerCase()];
   window.addEventListener('keydown',e=>{if(e.target?.matches?.('select,input,textarea'))return;const action=actionFor(e);
-    if(action&&isRacing()){e.preventDefault();state.key(e.code||e.key,action);if(action==='tuck'&&!e.repeat)combo.down('k:'+(e.code||e.key))}
+    if(action&&isRacing()){e.preventDefault();state.key(e.code||e.key,action);if(action==='tuck'&&!e.repeat&&!onTuckPress())combo.down('k:'+(e.code||e.key))}
     if(e.key==='Escape'&&!e.repeat){e.preventDefault();onPause()}else if(e.key?.toLowerCase()==='c'&&!e.repeat){onCamera()}
   });
   window.addEventListener('keyup',e=>{if(actionFor(e)){state.key(e.code||e.key,null);if(actionFor(e)==='tuck')combo.up('k:'+(e.code||e.key))}});

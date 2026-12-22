@@ -1,12 +1,12 @@
-# Alpine Rush — Park City | v0.6 Boost Edition
+# Alpine Rush — Park City | v0.9 Balance and HUD Edition
 
-Original 3D browser skiing game. Style D semi-realistic sports graphics, selectable racers and simulation handling. Not affiliated with Park City Mountain and not a navigation or ski-training aid.
+Original 3D browser skiing game. Enhanced semi-realistic sports graphics, selectable racers and simulation handling. Not affiliated with Park City Mountain and not a navigation or ski-training aid.
 
 ## GitHub Pages
 
-1. Extract this ZIP. Upload ALL extracted files to the same publishing directory in your existing repository, replacing files with matching names. Do not upload the ZIP itself or an extra enclosing folder.
+1. Extract this ZIP. Upload ALL extracted files, including the assets/ folder, to the same publishing directory in your existing repository, replacing files with matching names. Do not upload the ZIP itself or an extra enclosing folder.
 2. Continue using your existing GitHub Pages settings (main branch / root or your current publishing folder). No additional GitHub Actions workflow, build process, backend or API key is needed.
-3. After Pages completes deployment, open https://coyote612.github.io/AlpineRush/?v=0.6 to bypass old HTML browser cache. Check that the HUD shows ALPINE RUSH / V0.6 and the starting-position selector is present.
+3. After Pages completes deployment, open https://coyote612.github.io/AlpineRush/?v=0.9 to bypass old HTML browser cache. Check that the HUD shows ALPINE RUSH / V0.9 and the starting-position selector is present.
 4. For local testing, serve this directory with `python3 -m http.server 8000` and visit http://localhost:8000. Do not open index.html directly via file:// (JSON and WASM need HTTP).
 
 Babylon.js 9.40.0 and Havok 1.3.14 are included; Internet access is needed for updated weather only. The bundled terrain and game run on static hosting.
@@ -25,6 +25,43 @@ Babylon.js 9.40.0 and Havok 1.3.14 are included; Internet access is needed for u
 
 Select the departure and trail from the grouped selector before racing. The overview includes 247 named downhill trail ways (individual segments may share names; includes neighboring mapped pistes), and highlights the selected route. The upper Bonanza departures are easier high-mountain alternatives, not the highest summit. The courses follow smoothed geographic centerlines of selected mapped trail segments, not every possible resort trail or complete official trail extents. Race gates, course width, terrain dressing and vegetation are original simulated approximations. The skier is confined to a guided race corridor, not free-roaming. Difficulty labels are mapped classifications, not current operational or safety guidance. Elevations/distances are estimates from the included geospatial data.
 
+## New in v0.9 — Balance and HUD Edition
+
+- Snow conditions selector: Live weather, Groomed, Powder, Icy, Storm. Weather is still used for the snow, visibility and dynamics, but the weather readout appears only in the race-selection/results menu.
+- Source credits and the OpenStreetMap attribution link are in the menu, not on the gameplay HUD. Mobile pads now use the regular safe-area inset without the extra credits margin.
+- Separate ski-ground alignment from upper-body balance. Hips and torso counter the ski bank, then lean toward the signed edge input. Independent ski support heights and ankle positions follow terrain and ski edging; the rendered root bank is capped at 0.30 rad (17.2°) to limit abrupt visual tilt on rough edges. Core friction, gravity and carving parameters are unchanged.
+- The most recently activated steering direction wins if opposite keys or touches overlap. Releasing it returns to any still-held direction; releasing both centers the skis. Stationary touch or repeated keydown cannot steal priority.
+- Existing v0.8 personal bests are preserved since the base simulation, gate layout and race start are unchanged.
+
+Run `node racer-pose.test.js` and `node touch-controls.test.js` for direction, neutral balance, and opposing-input regression coverage.
+
+## New in v0.8 — Race start and gate alignment
+
+- Enter the starting chute. The skier remains stationary behind a modeled red-and-white release bar. Press TUCK (Up/W or the on-screen control) once to lift the bar over 0.42 simulated seconds. The race clock and gravity start after it clears; no automatic speed injection or low-speed pole push is used on the first 11 meters.
+- A 45% (24.2-degree) downward grade launches the skier into a 20 m chute and merge. Steering is centered during the initial narrow section, and normal carving resumes during the merge. Triple-tap speed boosts are available after the chute.
+- The first gate is 30 m (32.8 yd) along the course from the start; the last is 30 m before the finish. All 115 gates use level horizontal panels, vertical planted posts with individually fitted heights, and clearance over the reconstructed triangular snow surface. Paired flags can sit at different elevations on cross-slopes. The finish banners are also leveled and raised over the highest snow in their span.
+- All 7 courses / 230 gate panels checked with the actual detailed terrain height and reconstructed piste mesh; minimum horizontal start-to-first-gate-center distance 30.09 m and sampled panel clearance about 0.75 m. Gravity speeds at 11 m were at least 8.35 m/s (18.7 mph) in 28 course/surface combinations, which all reached the finish in deterministic tests. Run `node race-layout.test.js` to reproduce.
+- The chutes and gates are fictional race installations on the mapped Park City mountain, not surveyed race infrastructure. Records use a new v0.8 key because the race starts at rest.
+
+## New in v0.7 — Realism Edition
+
+- Rebuilt the red and blue racers using original shaped, continuous torso and flexible limb meshes with dynamically recomputed surface normals, anatomical proportions, a textured racing suit and bib, helmet, ski boots, poles and metallic ski edges. The model is generated at runtime; it is not a scanned or externally authored Blender/GLB character.
+- Terrain rendering now uses a full regional mesh plus a seam-matched detail patch around the selected mapped course, with six subdivisions per 36–41 m regional cell (roughly 6–7 m mesh spacing). The underlying 401 × 401 USGS elevation grid is unchanged, with approximately 20–23 m geographical sample spacing. Subdivision uses interpolation; it does not increase the accuracy of the source survey. A new high-resolution USGS download was attempted but timed out. The simulation's existing terrain profile and all gameplay physics remain unchanged.
+- Bundled photographic snow color, normal and packed material maps, procedural groomed corduroy, surface-dependent roughness, snow and ice reflections, and slope/elevation-based rock tones. Removed cartographic trail lines from the 3D view (the course map is unchanged).
+- Added original varied spruce meshes using thin instances, elevation and slope limits, and clearance from mapped trails. Nearby trees use detailed irregular branches; distant trees use lower-polygon meshes. Forest placement is illustrative, not surveyed vegetation data.
+- Local winter HDR environment lighting, PBR materials, ACES tone mapping, approximate time-of-day sun and sky/cloud shading, weather haze and falling snow. The HDR is used for lighting/reflection; the actual visible skyline remains the 3D Park City elevation terrain. Lighting time-of-day uses available weather timestamp and otherwise defaults to noon.
+- Improved ski contact with local terrain, paired recent ski marks, directional spray, a closer chase camera and removed the overhead start gantry that could obscure the view.
+- Graphics settings: Performance (default for touch devices), Balanced (desktop default), Ultra (higher render resolution and scene density). Graphics choice persists in browser storage. Adaptive render scaling remains active when FPS is low. These settings are quality/performance tradeoffs, not guaranteed frame rates. Existing iPhone touch controls, boost, pause options, seven routes, local race records and weather presets remain intact.
+
+### Photographic asset credits
+
+Local assets from [Poly Haven](https://polyhaven.com/) — public-domain CC0:
+- [Snow 01](https://polyhaven.com/a/snow_01): photographic 1K diffuse, OpenGL normal and packed AO/roughness/metalness maps.
+- [Snow Field (Pure Sky)](https://polyhaven.com/a/snow_field_puresky): 1K HDR environment.
+- License: [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/).
+
+All assets are bundled; keep the `assets/` directory intact when uploading.
+
 ## New in v0.6 — Pause menu and triple-tap boost
 - Pause menu now provides Resume race, Restart race, and Main menu. Resume preserves current race state; Restart clears the run and returns to the same summit with the same locked weather/racer; Main menu abandons the run, restores the course/racer/weather selectors, and stops the skier. Current selections remain as defaults and the player can select a different course.
 - Rapidly tap TUCK three times (three short press-and-release cycles, within 900 ms from the first completed tap, each press at most 280 ms). On keyboard, tap W or the Up arrow three times. Holding TUCK continues the normal aerodynamic tuck; key repeat, cancelled touches, overlapping contacts and slides do not count as multiple taps.
@@ -42,7 +79,7 @@ Select the departure and trail from the grouped selector before racing. The over
 - Optionally, Safari's Share → Add to Home Screen can provide a more app-like viewport; it is not required to play and does not add offline caching.
 
 ## New in v0.4
-- Pause → Resume race or Restart race. Restart clears progress, elapsed time, gates, penalties and crash state; it preserves the selected racer, trail, camera and locked race weather. Personal bests are recorded separately from v0.3 due to the faster launch.
+- Pause → Resume race or Restart race. Restart clears progress, elapsed time, gates, penalties and crash state; it preserves the selected racer, trail, camera and locked race weather. Personal bests in v0.8 are separated from previous versions because the starting sequence changes race timing.
 - The course selection screen has a shaded-relief map derived from the existing USGS data, with course-detail and resort-overview views, north arrow, scale, and selected descent start/finish markers. Course detail is the default view.
 - Gate notifications are projected below the skier in third-person cameras; first-person messages use the lower screen area. Positive and negative notifications have distinct colors.
 - Original Web Audio ski-edge scrape changes with turn intensity, slip, velocity and snow surface. Going off-course produces a combined impact thud and snow burst. Audio begins after interaction and continuous turn audio stops when paused.
@@ -51,7 +88,7 @@ Select the departure and trail from the grouped selector before racing. The over
 ## Controls and physics
 
 - Left / Right or A / D: edge the skis and carve. Release to center ski edging gradually.
-- Up or W: tuck to reduce aerodynamic drag; pole push at low speed.
+- Up or W: raise the start bar, then tuck to reduce aerodynamic drag; pole push at low speed outside the initial chute.
 - Down or S: brake. C switches camera (chase, first-person, wide); Escape pauses. Touch controls support simultaneous inputs.
 - Choose racer 27 (red/charcoal) or 38 (blue/white). Both use the same underlying simulation.
 - Race gate count varies by route length. A missed gate adds 3 seconds; an off-course boundary exit adds 5 seconds, with a short recovery cooldown.
@@ -69,10 +106,16 @@ Weather: Open-Meteo https://open-meteo.com/en/docs, CC BY 4.0 https://creativeco
 
 ## Verification
 
-Run `node touch-controls.test.js` for independent touch and keyboard input state tests, plus rapid-tap timing, long-hold rejection, overlapping touch rejection and cancellation. Run `node simulation.test.js` for deterministic physics and completion tests across seven routes and four surfaces (28 combinations). v0.6: Chromium iPhone 13 emulation with real browser touch events verified three taps add 4.5 m/s, immediate repetition is blocked by the four-second cooldown, keyboard taps activate a second boost after cooldown, Resume preserves time, Restart clears progress and boost state, and Main menu restores enabled selectors and resets the run. No page JavaScript errors occurred.
+Run `node touch-controls.test.js` for independent touch and keyboard input state tests, plus rapid-tap timing, long-hold rejection, overlapping touch rejection and cancellation. Run `node simulation.test.js` for deterministic physics and completion tests across seven routes and four surfaces (28 combinations). v0.7: Desktop Chromium loaded the bundled photographic assets, initialized Havok, rendered Main Bowl (groomed), completed gate crossings in controlled advancement, and verified graphics selection and pause/main menu. Chromium iPhone 13 emulation on Home Run (powder, blue racer) verified simultaneous steering and tuck, release, and advancement. The final desktop render was also inspected after adjusting the distant tree geometry. Software rendering was slow; actual iPhone/GPU FPS is not established. Live weather requests were intentionally blocked for controlled tests. The 28 route/surface simulation tests and touch/boost input tests pass.
+
+v0.6: Chromium iPhone 13 emulation with real browser touch events verified three taps add 4.5 m/s, immediate repetition is blocked by the four-second cooldown, keyboard taps activate a second boost after cooldown, Resume preserves time, Restart clears progress and boost state, and Main menu restores enabled selectors and resets the run. No page JavaScript errors occurred.
 
 v0.5: Chromium iPhone 13 mobile emulation (390×664 portrait and 844×390 landscape) with real browser touch-event dispatch verified simultaneous left/right pad touches, sliding between buttons, releasing an individual finger while keeping the other active, touch cancellation, keyboard coexistence, pause clearing controls, and orientation-change auto-pause. No page JavaScript errors occurred. Physical iPhone Safari, hardware-specific performance, and actual safe-area inset behavior were not tested.
 
 v0.4: Desktop Chromium with Havok enabled verified both map views, the 10 m/s launch, pause/resume, restarting with progress and penalties reset, racer and weather selection preserved, hard-carve and off-course impact sound triggers, silence while paused, and the below-skier gate notification. Weather requests were deliberately blocked for fallback testing. Sound event generation was checked programmatically, not auditioned through physical speakers. Live weather availability, physical iPhone Safari and performance on all GPUs are not verified by that test. If Havok is unsupported, the custom skier dynamics remain available.
 
 Babylon.js Apache 2.0 and Havok MIT licenses are included.
+
+v0.8: Desktop Chromium verified waiting at zero speed, keyboard TUCK release, animated bar clearance before movement, gravity acceleration, gate clearing, pause/restart, and main menu reset. Chromium iPhone 13 emulation verified the actual touch TUCK tap launches from rest without a triple-tap boost. All automated geometry and simulation checks passed; physical iPhone Safari was not tested.
+
+v0.9: Chromium iPhone 13 emulation confirmed the five selector labels, selected icy and storm weather profiles, weather and attribution visible only in the menu, unobstructed gameplay controls, release-bar launch, left-to-right leaning with simultaneous opposing touch inputs, recentering after release, and pause/main menu behavior. No page JavaScript errors. All five physics profile balance tests, touch/boost tests, 28 course/surface completion tests, and 115-gate geometry checks passed. Live weather was blocked for controlled browser testing; a physical iPhone Safari session was not tested.

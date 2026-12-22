@@ -19,3 +19,12 @@ combo.clear();combo.down('a',5000);combo.down('b',5030);combo.up('a',5080);combo
 tap('a',5200);combo.down('a',5350);combo.cancel('a');combo.up('a',5400);tap('a',5500);assert.equal(triggers,1);assert.equal(combo.progress(5570),1);
 combo.clear();combo.down('k',6000);combo.down('k',6010);combo.up('k',6060);assert.equal(combo.progress(6070),1);
 console.log('PASS triple-tap timing, hold rejection, cancellation, overlapping and repeated keydown rejection');
+// Deliberate reversal wins even if the prior finger/key is still held.
+input.clear();input.pointer(1,'left');input.pointer(2,'right');assert(last.right&&!last.left);
+input.pointer(1,'left');assert(last.right&&!last.left); // stationary old finger
+input.pointer(2,null);assert(last.left&&!last.right);
+input.key('ArrowRight','right');assert(last.right&&!last.left);
+input.pointer(1,null);input.key('ArrowRight',null);assert(!last.left&&!last.right);
+input.key('ArrowLeft','left');input.key('ArrowRight','right');input.key('ArrowLeft','left');assert(last.right&&!last.left);
+input.clear();assert(!last.left&&!last.right);
+console.log('PASS opposing input priority, stationary touch and key repeat rejection, full release');

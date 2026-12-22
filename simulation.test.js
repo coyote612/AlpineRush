@@ -1,6 +1,6 @@
 const assert=require('node:assert/strict'), sim=require('./simulation.js'), {terrain}=require('./terrain03.js'),d=require('./parkcity.json');
-assert.equal(sim.LAUNCH_SPEED,10);assert.equal(sim.fresh().speed,10);assert.equal(sim.fresh().vz,10);
-let boostState=sim.fresh();assert.equal(sim.boost(boostState),4.5);assert.equal(boostState.speed,14.5);assert.equal(boostState.vx,0);
+assert.equal(sim.LAUNCH_SPEED,0);assert.equal(sim.fresh().speed,0);assert.equal(sim.fresh().vz,0);
+let boostState=sim.fresh();assert.equal(sim.boost(boostState),4.5);assert.equal(boostState.speed,4.5);assert.equal(boostState.vx,0);
 boostState.vx=12;boostState.vz=16;assert.equal(sim.boost(boostState),4.5);assert(Math.abs(boostState.vx/boostState.vz-.75)<1e-9);
 boostState.vx=0;boostState.vz=54;assert.equal(sim.boost(boostState),1);assert.equal(boostState.speed,55);assert.equal(sim.boost(boostState),0);
 let flat=(x,z)=>500-z*.28;

@@ -10,7 +10,7 @@ const profiles={
   ice:{grip:.66,glide:.008,plow:0,edgeResponse:4.2,spray:.25},
   wet:{grip:1.02,glide:.037,plow:.012,edgeResponse:5.7,spray:.9}
 };
-const LAUNCH_SPEED=10; // 22.4 mph; a rolling race start
+const LAUNCH_SPEED=0; // stationary until the release bar opens
 const fresh=(x=0,z=0)=>({x,z,vx:0,vz:LAUNCH_SPEED,yaw:0,edge:0,tuck:0,brake:0,slip:0,load:0,air:0,verticalV:0,airOffset:0,speed:LAUNCH_SPEED,slope:0,turnRadius:Infinity,stalled:0,grip:0});
 function step(s,keys,terrain,weather,dt){
   const p=profiles[weather.kind]||profiles.groomed;
@@ -45,7 +45,7 @@ function step(s,keys,terrain,weather,dt){
   // Wind is a small cross-slope force; deterministic gusts.
   ax+=Math.sin(s.z*.021)*Math.max(0,(weather.wind||0)-12)*.004;
   // Pole-push when stalled; hold tuck to skate over a shallow crest.
-  if(speed<4.3&&keys.tuck&&!braking){az+=3.5; s.stalled=0;} else s.stalled=speed<1? s.stalled+dt:0;
+  if(speed<4.3&&keys.tuck&&!braking&&!keys.noPush){az+=3.5; s.stalled=0;} else s.stalled=speed<1? s.stalled+dt:0;
   s.vx+=ax*dt;s.vz+=az*dt;
   if(s.vz<0){s.vz=0;s.vx*=.95;} // no uphill skating/backward racing
   const max=55, mag=Math.hypot(s.vx,s.vz);
