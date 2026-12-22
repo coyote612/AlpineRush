@@ -1,0 +1,9 @@
+Poly Haven (https://polyhaven.com/), CC0 1.0 Universal.
+Snow 01: https://polyhaven.com/a/snow_01
+snow-color.jpg: snow_01_diff_1k.jpg
+snow-normal.jpg: snow_01_nor_gl_1k.jpg
+snow-arm.jpg: snow_01_arm_1k.jpg
+Snow Field (Pure Sky): https://polyhaven.com/a/snow_field_puresky
+winter-sky.hdr: snow_field_puresky_1k.hdr
+License: https://creativecommons.org/publicdomain/zero/1.0/
+Downloaded 2026-12-22; asset bytes verified against Poly Haven API checksums.
