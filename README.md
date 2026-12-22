@@ -1,4 +1,4 @@
-# Alpine Rush — Park City | v0.9 Balance and HUD Edition
+# Alpine Rush — Park City | v1.0 Camera and Solid Snow Edition
 
 Original 3D browser skiing game. Enhanced semi-realistic sports graphics, selectable racers and simulation handling. Not affiliated with Park City Mountain and not a navigation or ski-training aid.
 
@@ -6,7 +6,7 @@ Original 3D browser skiing game. Enhanced semi-realistic sports graphics, select
 
 1. Extract this ZIP. Upload ALL extracted files, including the assets/ folder, to the same publishing directory in your existing repository, replacing files with matching names. Do not upload the ZIP itself or an extra enclosing folder.
 2. Continue using your existing GitHub Pages settings (main branch / root or your current publishing folder). No additional GitHub Actions workflow, build process, backend or API key is needed.
-3. After Pages completes deployment, open https://coyote612.github.io/AlpineRush/?v=0.9 to bypass old HTML browser cache. Check that the HUD shows ALPINE RUSH / V0.9 and the starting-position selector is present.
+3. After Pages completes deployment, open https://coyote612.github.io/AlpineRush/?v=1.0 to bypass old HTML browser cache. Check that the HUD shows ALPINE RUSH / V1.0 and the starting-position selector is present.
 4. For local testing, serve this directory with `python3 -m http.server 8000` and visit http://localhost:8000. Do not open index.html directly via file:// (JSON and WASM need HTTP).
 
 Babylon.js 9.40.0 and Havok 1.3.14 are included; Internet access is needed for updated weather only. The bundled terrain and game run on static hosting.
@@ -24,6 +24,15 @@ Babylon.js 9.40.0 and Havok 1.3.14 are included; Internet access is needed for u
 | Upper Bonanza area | Parley's Park | Intermediate | 1925 m | 389 m |
 
 Select the departure and trail from the grouped selector before racing. The overview includes 247 named downhill trail ways (individual segments may share names; includes neighboring mapped pistes), and highlights the selected route. The upper Bonanza departures are easier high-mountain alternatives, not the highest summit. The courses follow smoothed geographic centerlines of selected mapped trail segments, not every possible resort trail or complete official trail extents. Race gates, course width, terrain dressing and vegetation are original simulated approximations. The skier is confined to a guided race corridor, not free-roaming. Difficulty labels are mapped classifications, not current operational or safety guidance. Elevations/distances are estimates from the included geospatial data.
+
+## New in v1.0 — Camera visibility and solid snow
+
+- Chase and wide cameras frame the skier directly and sample the terrain along the sight line to lift above intervening slopes. First person alone hides the racer meshes. The animation hierarchy remains active through camera changes; character bounds are updated as the suit deforms.
+- Mountains, race piste and starting chute use opaque, two-sided, depth-writing diffuse/normal-map materials without horizon reflections or texture alpha. Icy conditions retain a small directional highlight. A separate sky rendering group draws the backdrop before the world depth pass, and the camera near clip plane is 0.75 m to improve depth precision.
+- The skier uses opaque, simpler lit materials to avoid dependence on HDR/PBR shader paths on mobile GPUs. The detailed geometry, cloth normal map, race numbers, shadows and animations remain. This intentionally reduces image-based reflection/gloss; the HDR and ARM assets are retained in the package for future graphics experiments.
+- Existing simulation and v0.8/0.9 personal bests are preserved.
+
+Verification: desktop Chromium and Chromium iPhone 13 emulation rendered the red skier in chase and wide modes, hid the model in first person, then restored it in chase. Screenshot pixel checks verified red racer geometry in both third-person views. All four snow materials reported full opacity, enabled depth writing and no blending/reflection. A bright magenta test sphere under the race surface was fully occluded in both renderers. The Main Bowl, icy conditions, was used for this visual test. No page JavaScript errors. The existing pose, touch, 28 surface/course simulation and 115-gate geometry tests passed. The reported rendering failure was not reproduced on the user's actual hardware; physical Safari and live deployment remain unverified.
 
 ## New in v0.9 — Balance and HUD Edition
 

@@ -11,11 +11,11 @@ function raceBalance(p){
 if(typeof module!=='undefined')module.exports={raceBalance};
 if(typeof window!=='undefined')window.buildRacer=function(B,scene,shadow){
  const V=B.Vector3, C=B.Color3;
- const material=(n,hex,spec=.15)=>{let m=new B.PBRMaterial(n,scene);m.albedoColor=C.FromHexString(hex);m.metallic=n==='hardware'?.75:0;m.roughness=Math.max(.15,.83-spec*.7);m.environmentIntensity=.8;return m};
+ const material=(n,hex,spec=.15)=>{let m=new B.StandardMaterial(n,scene);m.diffuseColor=C.FromHexString(hex);m.specularColor=new C(spec*.42,spec*.45,spec*.5);m.specularPower=24+spec*88;m.alpha=1;m.transparencyMode=B.Material.MATERIAL_OPAQUE;m.useAlphaFromDiffuseTexture=false;m.forceDepthWrite=true;m.disableDepthWrite=false;m.backFaceCulling=false;return m};
  const primary=material('race suit primary','#a90e21'),secondary=material('race panels','#252f3a'),accent=material('race piping','#f0f4f7'),skiMat=material('ski top','#e5313e',.55),helmet=material('helmet','#263445',.46),lens=material('mirrored goggle lens','#65b4d7',.85),rubber=material('boot rubber','#141b24'),metal=material('hardware','#bdc9d6',.65),snow=material('ski base','#202733');
- const root=new B.TransformNode('simulation racer',scene);
+ const root=new B.TransformNode('simulation racer',scene),racerMeshes=[];
  const node=(name,parent)=>{let n=new B.TransformNode(name,scene);n.parent=parent;return n};
- const mesh=(o,m,p,pos)=>{o.material=m;o.parent=p;if(pos)o.position.copyFrom(pos);shadow.addShadowCaster(o);return o};
+ const mesh=(o,m,p,pos)=>{o.material=m;o.parent=p;if(pos)o.position.copyFrom(pos);o.alwaysSelectAsActiveMesh=true;o.isPickable=false;racerMeshes.push(o);shadow.addShadowCaster(o);return o};
  const ell=(n,x,y,z,m,p,pos)=>{let o=mesh(B.MeshBuilder.CreateSphere(n,{diameter:1,segments:24},scene),m,p,pos);o.scaling.set(x,y,z);return o};
  const bx=(n,x,y,z,m,p,pos)=>mesh(B.MeshBuilder.CreateBox(n,{width:x,height:y,depth:z},scene),m,p,pos);
  const link=(n,top,bottom,m,p)=>mesh(B.MeshBuilder.CreateCylinder(n,{height:1,diameterTop:top*2,diameterBottom:bottom*2,tessellation:12},scene),m,p);
@@ -35,7 +35,7 @@ if(typeof window!=='undefined')window.buildRacer=function(B,scene,shadow){
  const back=ell('back protector',.35,.44,.045,secondary,torso,new V(0,.27,-.135));back.rotation.x=.05;
  const bib=bx('fabric race bib',.295,.235,.012,accent,torso,new V(0,.31,-.174));
  let bt=new B.DynamicTexture('race number', {width:256,height:256},scene,false);let bc=bt.getContext();
- let bm=material('bib cotton','#ffffff',0);bm.albedoTexture=bt;bm.roughness=.9;bib.material=bm;
+ let bm=material('bib cotton','#ffffff',0);bm.diffuseTexture=bt;bib.material=bm;
  for(let side of [-1,1]){
   let seam=bx('contrast suit piping',.022,.32,.015,accent,torso,new V(side*.19,.29,-.139));seam.rotation.z=side*.22;seam.rotation.y=side*.32;
   let cuff=ell('sculpted shoulder cap',.17,.165,.18,primary,torso,new V(side*.265,.47,0));cuff.rotation.z=side*.30;
@@ -50,7 +50,7 @@ if(typeof window!=='undefined')window.buildRacer=function(B,scene,shadow){
   return {o,fit(a,b,c){
    const pp=profile.map(([segment,t,rx,rz])=>({p:segment===0?V.Lerp(a,b,t):V.Lerp(b,c,t),rx,rz}));
    for(let i=0;i<rows;i++){const tangent=pp[Math.min(rows-1,i+1)].p.subtract(pp[Math.max(0,i-1)].p).normalize(),axis=V.Cross(tangent,new V(0,0,1)).normalize();if(axis.lengthSquared()<.01)axis.set(1,0,0);const normal=V.Cross(tangent,axis).normalize();for(let k=0;k<=segments;k++){let ang=k/segments*Math.PI*2,offset=axis.scale(Math.cos(ang)*pp[i].rx).add(normal.scale(Math.sin(ang)*pp[i].rz)),p=pp[i].p.add(offset),j=(i*(segments+1)+k)*3;positions[j]=p.x;positions[j+1]=p.y;positions[j+2]=p.z}}
-   B.VertexData.ComputeNormals(positions,ids,normals);o.updateVerticesData(B.VertexBuffer.PositionKind,positions,false);o.updateVerticesData(B.VertexBuffer.NormalKind,normals,false);
+   B.VertexData.ComputeNormals(positions,ids,normals);o.updateVerticesData(B.VertexBuffer.PositionKind,positions,true);o.updateVerticesData(B.VertexBuffer.NormalKind,normals,false);
   }};
  }
  const head=node('head pivot',torso);head.position.set(0,.67,.045);
@@ -74,7 +74,7 @@ if(typeof window!=='undefined')window.buildRacer=function(B,scene,shadow){
   sides.push({s,ski,leg,knee,legStripe,arm,elbow,glove,pole,grip,basket});
  }
  function color(selection){
-  const blue=selection==='blue';primary.albedoColor=C.FromHexString(blue?'#103f86':'#a90e21');secondary.albedoColor=C.FromHexString(blue?'#142944':'#16232e');accent.albedoColor=C.FromHexString(blue?'#f5faff':'#e6ebed');skiMat.albedoColor=C.FromHexString(blue?'#2876bf':'#e5313e');helmet.albedoColor=C.FromHexString(blue?'#c7def1':'#263445');
+  const blue=selection==='blue';primary.diffuseColor=C.FromHexString(blue?'#103f86':'#a90e21');secondary.diffuseColor=C.FromHexString(blue?'#142944':'#16232e');accent.diffuseColor=C.FromHexString(blue?'#f5faff':'#e6ebed');skiMat.diffuseColor=C.FromHexString(blue?'#2876bf':'#e5313e');helmet.diffuseColor=C.FromHexString(blue?'#c7def1':'#263445');
   bc.fillStyle='#f0f4f7';bc.fillRect(0,0,256,256);bc.fillStyle='#233c55';bc.fillRect(0,0,256,36);bc.font='bold 19px sans-serif';bc.textAlign='center';bc.textBaseline='middle';bc.fillStyle='#fff';bc.fillText('ALPINE RUSH',128,18);bc.font='bold 158px sans-serif';bc.fillStyle='#182b43';bc.fillText(blue?'38':'27',128,145);bt.update();
  }
  let lastBalance=null;
@@ -103,5 +103,5 @@ if(typeof window!=='undefined')window.buildRacer=function(B,scene,shadow){
    align(a.pole,hand,tip);align(a.grip,hand.add(new V(0,.06,0)),hand.add(new V(0,-.065,-.04)));a.basket.position.copyFrom(tip.add(new V(0,.08,.02)));
   }
  }
- color('red');return {root,pose,color,balance:()=>lastBalance&&({...lastBalance})};
+ color('red');let shown=true;function setVisible(on){if(shown===on)return;shown=on;for(const mesh of racerMeshes)mesh.isVisible=on;}return {root,pose,color,setVisible,visible:()=>shown&&racerMeshes.every(m=>m.isVisible&&m.isEnabled()),balance:()=>lastBalance&&({...lastBalance})};
 };
